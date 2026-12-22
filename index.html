@@ -34,8 +34,6 @@
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-/* O fundo fica no body e nao passa para a janela: no Safari de computador o degrade do topo desaparecia */
-html { background: #fff6f4; }
 body {
   color: var(--ink);
   font-family: var(--body);
@@ -53,6 +51,9 @@ body {
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   text-align: center;
 }
+/* Coral proprio do topo, por baixo das estrelas: no Safari de computador o degrade do body nao aparecia e o texto branco ficava ilegivel */
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: linear-gradient(180deg, #ec7474 0%, #ef8580 45%, rgba(242, 149, 144, .55) 75%, rgba(242, 149, 144, 0) 100%); }
 .hero-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; display: grid; gap: 14px; justify-items: center; }
 .logo-link { display: block; width: 170px; max-width: 60%; }
 .logo-link .logo { width: 100%; max-width: none; }
