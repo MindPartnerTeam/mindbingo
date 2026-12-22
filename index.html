@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}</style>
+<title>MindBingo | MindPartner</title>
+<meta name="description" content="O bingo de Natal da MindPartner: pequenos gestos para levares contigo para 2027.">
+<meta property="og:title" content="MindBingo | MindPartner">
+<meta property="og:description" content="Cada casa cuida de uma parte de ti. Pequenos gestos para levares contigo para 2027.">
+<meta property="og:image" content="https://mindpartnerteam.github.io/mindbingo/thumb.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap">
+<style>
+/* Layout: uma única coluna estreita, como um cartão de bingo na mão; as regras abrem a página e o carimbo do marcador é o gesto central. */
+:root {
+  --coral: #ea8a7e;
+  --coral-deep: #b9505a;
+  --blush: #f9dedb;
+  --paper: #fdf6f4;
+  --card: #ffffff;
+  --ink: #33403f;
+  --ink-soft: #5d6766;
+  --teal: #7fae98;
+  --teal-deep: #3d6e5c;
+  --teal-pale: #e3efe8;
+  --line: #efd3d2;
+  --pine: #4f7d6b;
+  --salmon: #f4a394;
+  --sand: #dfb690;
+  --bronze: #a86a34;
+  --display: "Souvenir", "ITC Souvenir", "Souvenir Std", "Fraunces", Georgia, serif;
+  --body: "Corbel", "Figtree", "Segoe UI", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  position: relative;
+  min-height: 100vh;
+  background: radial-gradient(1000px 560px at 50% -60px, #ec7474 0%, #f29590 38%, rgba(248, 190, 185, .55) 62%, rgba(255, 246, 244, 0) 80%), radial-gradient(700px 520px at -10% 900px, rgba(250, 200, 196, .7) 0%, rgba(250, 200, 196, 0) 70%), radial-gradient(700px 600px at 110% 1700px, rgba(250, 200, 196, .7) 0%, rgba(250, 200, 196, 0) 70%), #fff6f4;
+}
+.hero {
+  position: relative; overflow: hidden;
+  background: transparent; color: #fff;
+  padding-block: 22px 82px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  text-align: center;
+}
+.hero-inner { position: relative; z-index: 1; max-width: 560px; margin: 0 auto; display: grid; gap: 14px; justify-items: center; }
+.logo { width: 170px; max-width: 60%; height: auto; display: block; }
+.deco { position: absolute; pointer-events: none; user-select: none; z-index: 0; height: auto; }
+section, .card-panel { position: relative; }
+.sec-deco { display: block; height: auto; pointer-events: none; }
+#premios .sec-deco { width: 120px; margin-bottom: -4px; }
+#memorias .deco { width: 120px; right: -6px; top: -26px; opacity: .55; }
+@media (min-width: 1000px) {
+  body { overflow-x: clip; }
+  #premios .sec-deco { position: absolute; left: -210px; top: 0; width: 180px; margin: 0; }
+  #memorias .deco { width: 190px; right: -215px; top: 10px; opacity: .85; }
+}
+.banner { position: relative; overflow: hidden; }
+h1 {
+  font-family: var(--display); font-style: normal; font-weight: 500;
+  font-size: clamp(42px, 12vw, 66px); line-height: 1.02; margin: 6px 0 0;
+  text-wrap: balance; letter-spacing: .005em; color: #fff; text-shadow: 0 2px 14px rgba(160, 50, 60, .18);
+}
+.kicker { font-family: var(--display); font-style: normal; font-size: 21px; margin: 0; color: #fff; }
+.dates { font-weight: 600; font-style: italic; font-size: 15px; margin: 0; color: rgba(255, 255, 255, .9); }
+
+main {
+  position: relative; z-index: 1;
+  max-width: 560px; margin: -52px auto 0; display: grid; gap: 28px;
+  padding-block: 0 44px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+main > * { min-width: 0; }
+
+/* Regras logo no início */
+.how {
+  background: var(--card); border-radius: 22px; padding: 16px;
+  box-shadow: 0 14px 34px rgba(150, 50, 60, .18);
+}
+.how summary {
+  list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  font-family: var(--display); font-style: normal; font-weight: 500; font-size: 24px; line-height: 1.2; color: var(--coral-deep);
+  border-radius: 10px;
+}
+.how summary::-webkit-details-marker { display: none; }
+.how summary:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 4px; }
+.how summary::after {
+  content: "+"; flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 20px/1 var(--body); background: var(--blush); color: var(--coral-deep);
+}
+.how[open] summary::after { content: "−"; background: var(--teal-pale); color: var(--teal-deep); }
+.how-body { display: grid; gap: 14px; margin-top: 14px; }
+.how-body p { margin: 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 14px; }
+.steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; }
+.steps i {
+  font: 500 15px var(--display); width: 30px; height: 30px; border-radius: 50%;
+  background: var(--pine); color: #fff; display: grid; place-items: center;
+}
+.steps b { display: block; font-size: 15px; line-height: 1.25; }
+.steps span { font-size: 14px; color: var(--ink-soft); line-height: 1.35; }
+.how .note { border-top: 1.5px solid var(--line); padding-top: 12px; }
+
+.card-panel {
+  background: var(--card); border-radius: 22px; padding: 14px;
+  box-shadow: 0 14px 34px rgba(150, 50, 60, .12);
+}
+.status { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 4px 4px 12px; }
+.status strong { font-family: var(--display); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.status span { color: var(--ink-soft); font-size: 14px; font-weight: 500; text-align: right; }
+
+.board { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+.tile {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start; gap: 5px;
+  min-height: 104px; padding: 8px 6px 7px; text-align: left; min-width: 0;
+  border: 1.5px solid var(--line); border-radius: 13px; background: var(--paper);
+  color: var(--ink); font: 600 13px/1.2 var(--body); cursor: pointer;
+  overflow: hidden; transition: transform .12s ease, background-color .2s ease, border-color .2s ease;
+  overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto;
+}
+.tile:hover { transform: translateY(-2px); border-color: var(--coral); }
+.tile:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--teal-deep); outline-offset: 2px; }
+.tile .num { font: 500 14px var(--display); color: var(--coral-deep); }
+.tile.free { background: var(--blush); border-style: dashed; border-color: var(--coral); }
+/* Carimbo do marcador de bingo */
+.tile .stamp {
+  position: absolute; right: 5px; bottom: 5px; width: 28px; height: 28px; border-radius: 50%;
+  background: transparent; opacity: 0; transform: scale(.3);
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+}
+.tile .stamp i { width: 7px; height: 7px; border-radius: 50%; background: var(--teal-deep); }
+.tile.just .stamp i { animation: piscaUma .5s .4s 1; }
+@keyframes piscaUma { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(.1); } }
+.tile.done { background: var(--teal-pale); border-color: var(--teal); }
+.tile.done .stamp { opacity: 1; transform: scale(1); }
+.tile.just .stamp { animation: stamp .36s cubic-bezier(.2, 1.5, .4, 1); }
+.tile.line { background: #cfe6da; border-color: var(--teal-deep); }
+@keyframes stamp { from { opacity: 0; transform: scale(2); } to { opacity: 1; transform: scale(1); } }
+
+.banner {
+  margin-top: 12px; border-radius: 14px; background: var(--teal-pale); color: #1f4a3c;
+  padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between;
+}
+.banner p { margin: 0; font-weight: 600; flex: 1 1 200px; min-width: 0; }
+.banner b { font-family: var(--display); font-size: 20px; font-style: normal; font-weight: 500; display: block; }
+
+.btn {
+  font: 700 15px var(--body); border: 0; border-radius: 12px; padding: 12px 16px; cursor: pointer;
+  background: var(--coral-deep); color: #fff; text-decoration: none; display: inline-block; text-align: center;
+}
+.btn:hover { background: #ad3641; }
+.btn.alt { background: var(--teal-deep); }
+.btn.alt:hover { background: #2c5446; }
+.btn.ghost { background: transparent; color: var(--coral-deep); box-shadow: inset 0 0 0 1.5px var(--coral-deep); }
+.btn.ghost:hover { background: var(--blush); }
+
+h2 { font-family: var(--display); font-style: normal; font-weight: 500; font-size: 28px; line-height: 1.15; margin: 0; color: var(--coral-deep); text-wrap: balance; }
+section { display: grid; gap: 12px; }
+section p { margin: 0; }
+
+.ladder { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.reward { background: var(--card); border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; display: grid; gap: 8px; min-width: 0; }
+.reward.open { border-color: var(--teal); background: #f3f9f5; }
+.reward-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.mark { font-size: 13px; font-weight: 700; color: var(--coral-deep); }
+.state { font-size: 12.5px; font-weight: 700; color: var(--ink-soft); background: var(--blush); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.reward.open .state { background: var(--teal-pale); color: var(--teal-deep); }
+.reward h3 { font-family: var(--display); font-style: normal; font-weight: 500; font-size: 21px; line-height: 1.2; margin: 0; color: var(--teal-deep); }
+.reward p { margin: 0; font-size: 15px; }
+.prize-box { border-radius: 12px; padding: 14px; text-align: center; background: linear-gradient(150deg, var(--pine), #7fae98); color: #fff; font-weight: 600; font-size: 14.5px; }
+.prize-box.diary a { display: grid; justify-items: center; gap: 12px; color: #fff; text-decoration: none; }
+.prize-box.diary img { width: min(180px, 60%); height: auto; border-radius: 6px; box-shadow: 0 6px 18px rgba(0,0,0,.22); }
+.prize-box.diary span { text-decoration: underline; text-underline-offset: 3px; }
+.prize-box.diary a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; border-radius: 6px; }
+.prize-box.video { aspect-ratio: 16 / 9; max-width: 100%; display: grid; place-items: center; align-content: center; gap: 10px; }
+.play { position: relative; display: block; width: 56px; height: 56px; margin: 0 auto; border-radius: 50%; background: rgba(255, 255, 255, .92); }
+.play::after { content: ""; position: absolute; left: 22px; top: 17px; border-left: 18px solid var(--pine); border-top: 11px solid transparent; border-bottom: 11px solid transparent; }
+.mem { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mem li {
+  min-width: 0; overflow-wrap: anywhere; display: flex; flex-direction: column; gap: 3px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 86'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.45' stroke-width='3'%3E%3Cpath d='M30 40C18 40 12 28 22 20C24 8 42 4 52 12C60 2 82 4 86 16C100 16 106 32 96 40C100 52 84 60 72 54C64 62 44 62 38 54C24 58 18 46 30 40Z'/%3E%3Ccircle cx='24' cy='68' r='5'/%3E%3Ccircle cx='13' cy='79' r='3'/%3E%3C/g%3E%3C/svg%3E") no-repeat right 12px top 12px / 34px auto, linear-gradient(155deg, #3d6e5c, #5a8c77);
+  color: #fff; border: 0; border-radius: 18px; padding: 14px 14px 13px; min-height: 140px;
+  outline: 2px dashed rgba(255, 255, 255, .5); outline-offset: -7px;
+  box-shadow: 0 10px 24px rgba(40, 90, 70, .22);
+}
+.mem .dim { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #e6f3ec; padding-right: 34px; }
+.mem b { display: block; font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.15; color: #fff; }
+.mem small { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-size: 12.5px; line-height: 1.35; color: rgba(255, 255, 255, .86); }
+.mem span { display: block; align-self: flex-start; margin-top: auto; background: #fff; color: var(--teal-deep); border-radius: 999px; padding: 4px 10px; font-size: 13px; font-weight: 600; line-height: 1.3; }
+.notes { display: grid; gap: 10px; }
+.notes label { display: grid; gap: 4px; font-size: 14.5px; font-weight: 600; min-width: 0; }
+.notes em { font-weight: 400; color: var(--ink-soft); }
+.notes input { font: 500 16px var(--body); color: var(--ink); background: #fff; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px; width: 100%; min-width: 0; }
+.note { font-size: 14.5px; color: var(--ink-soft); }
+footer {
+  max-width: 560px; margin: 0 auto; display: grid; gap: 10px; justify-items: start;
+  padding-block: 0 36px; font-size: 14px; color: var(--ink-soft);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+footer p { margin: 0; }
+.aviso { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; background: #fff7e8; border: 1.5px solid var(--sand); color: var(--ink); font-size: 14.5px; line-height: 1.45; }
+.guardar-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: 14px; }
+.guardar-row .btn { font-size: 14px; padding: 9px 14px; }
+.guardar-info { margin: 8px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+.guardar-info b { color: var(--ink); }
+.aviso-app { display: grid; gap: 10px; justify-items: start; }
+.aviso-app p { margin: 0; }
+.aviso-app .btn { font-size: 14px; padding: 9px 14px; }
+.guardar-msg { font-size: 14px; font-weight: 600; color: var(--teal-deep); }
+.contanos { display: grid; gap: 12px; justify-items: start; }
+.contanos p { margin: 0; }
+.ct-check { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; line-height: 1.45; cursor: pointer; }
+.ct-check input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--teal-deep); }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.tools .btn { font-size: 14px; padding: 9px 12px; }
+
+dialog {
+  border: 0; border-radius: 22px; padding: 0; width: min(460px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px); color: var(--ink); background: var(--card);
+  box-shadow: 0 24px 60px rgba(70, 20, 30, .35);
+}
+dialog::backdrop { background: rgba(74, 29, 39, .55); }
+.sheet { padding: 20px; display: grid; gap: 12px; }
+.sheet .top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tag { font-size: 13px; font-weight: 700; color: var(--teal-deep); background: var(--teal-pale); padding: 3px 10px; border-radius: 999px; }
+.close { border: 0; background: transparent; color: var(--ink-soft); font: 600 15px var(--body); cursor: pointer; padding: 6px; }
+.sheet h3 { font-family: var(--display); font-style: normal; font-weight: 500; font-size: 28px; line-height: 1.12; margin: 0; color: var(--coral-deep); }
+.sheet p { margin: 0; }
+.task { font-size: 18px; line-height: 1.4; }
+.why { font-size: 15px; color: var(--ink-soft); }
+.why b { color: var(--ink); }
+.roulette { display: grid; gap: 14px; justify-items: center; padding-top: 4px; }
+.wheel-wrap { position: relative; width: min(300px, 100%); aspect-ratio: 1; max-width: 100%; }
+#wheel { width: 100%; height: 100%; display: block; pointer-events: none; transition: transform 4.2s cubic-bezier(.15, .75, .15, 1); }
+.pointer {
+  position: absolute; left: 50%; top: -6px; transform: translateX(-50%); z-index: 2; width: 0; height: 0;
+  border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 24px solid var(--ink);
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,.2));
+}
+.hub {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2;
+  width: 19%; aspect-ratio: 1; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; gap: 5px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.hub i { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); animation: piscar 2.4s infinite; }
+@keyframes piscar {
+  0%, 18%, 26%, 34%, 42%, 100% { transform: scaleY(1); }
+  22%, 38% { transform: scaleY(.1); }
+}
+.eyes { display: inline-flex; gap: 3px; }
+.eyes i { width: 5.5px; height: 5.5px; border-radius: 50%; background: var(--coral); animation: piscar 2.4s infinite; transform-origin: center; }
+.legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 14px; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend span::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
+.roulette .btn { min-width: 200px; }
+.spin-result { width: 100%; background: var(--card); border: 1.5px solid var(--teal); border-radius: 14px; padding: 14px; display: grid; gap: 8px; justify-items: start; }
+.spin-result b { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.15; color: var(--coral-deep); }
+.spin-result p { margin: 0; }
+.spin-result p#spinText { font-family: var(--body); font-size: 17px; font-weight: 500; line-height: 1.45; color: var(--ink); }
+.spin-result p.why { font-family: var(--body); font-size: 15px; font-weight: 400; color: var(--ink-soft); }
+.more { background: var(--blush); border-radius: 12px; padding: 12px 14px; font-size: 15px; line-height: 1.5; }
+.swap { border: 0; background: transparent; padding: 0; color: var(--teal-deep); font: 600 15px var(--body); text-decoration: underline; cursor: pointer; text-align: left; }
+.swap-text { background: var(--teal-pale); border-radius: 12px; padding: 10px 12px; font-size: 15.5px; }
+.sheet .btn { width: 100%; }
+
+@media (max-width: 379px) {
+  .tile { font-size: 11.5px; min-height: 100px; padding-inline: 5px; }
+  .card-panel { padding: 10px; }
+  .board { gap: 5px; }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+}
+/* Frase da marca */
+.quote { text-align: center; padding-block: 10px; display: grid; justify-items: center; gap: 6px; }
+.quote .deco { width: 150px; left: 50%; top: 50%; transform: translate(-50%, -54%); opacity: .25; }
+.quote p { position: relative; z-index: 1; margin: 0; max-width: 22ch; font-family: var(--display); font-weight: 500; font-size: clamp(24px, 6.4vw, 32px); line-height: 1.2; color: var(--teal-deep); text-wrap: balance; }
+.quote .eyes { position: relative; z-index: 1; }
+.quote .eyes i { width: 8px; height: 8px; }
+/* Balões a voar */
+.voo { position: fixed; bottom: -140px; z-index: 50; pointer-events: none; width: 90px; animation: voar 2.4s ease-out forwards; }
+@keyframes voar { 0% { transform: translateY(0) rotate(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-115vh) rotate(var(--rot)); opacity: 0; } }
+/* Fundo como o ebook de Natal para parceiros (2025): brilhos brancos e balões MindPartner a flutuar */
+.ceu { position: absolute; inset: 0; height: 100%; min-height: 100vh; z-index: -1; pointer-events: none; overflow: hidden; }
+.ceu svg { position: absolute; overflow: visible; }
+.ceu .est { fill: #fff; animation: estrela var(--d, 7s) ease-in-out var(--a, 0s) infinite; }
+.ceu .est.rosa { fill: #e98a8a; }
+@keyframes estrela { 0%, 100% { transform: translateY(0) rotate(0); opacity: .9; } 50% { transform: translateY(-16px) rotate(20deg); opacity: .4; } }
+.ceu .floco { fill: none; stroke: #fff; stroke-width: .9; stroke-linecap: round; animation: estrela var(--d, 9s) ease-in-out var(--a, 0s) infinite; opacity: .85; }
+.ceu .bal { fill: none; stroke-width: 2.4; stroke-linecap: round; opacity: .75; animation: bolha var(--d, 9s) ease-in-out var(--a, 0s) infinite; }
+.ceu .bal .olho { stroke: none; }
+@keyframes bolha { 0%, 100% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(10px, -14px) rotate(-4deg); } }
+/* Vídeo dentro da página */
+.video-wrap { display: grid; min-width: 0; }
+.video-wrap video { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #2b2b2b; display: block; }
+/* Porquê um bingo */
+.porque { background: var(--card); border-radius: 22px; padding: 18px; box-shadow: 0 14px 34px rgba(150, 50, 60, .18); display: grid; gap: 8px; }
+.porque h2 { font-size: 24px; }
+/* As nossas recomendações, no desenho dos preferidos da equipa */
+.recs { display: grid; gap: 20px; }
+.rec-sec { display: grid; gap: 4px; min-width: 0; }
+.rec-sec h4 { font-family: var(--display); font-weight: 500; font-size: 27px; line-height: 1.1; margin: 0; color: var(--coral-deep); }
+.rec-sec > p { font-size: 14.5px; color: var(--ink-soft); margin: 0 0 8px; }
+.recs .rec-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.recs .rec-list li { background: #fff; border: 2px solid #e87a7a; border-radius: 16px; padding: 10px 14px; display: grid; gap: 2px; margin-right: 22px; min-width: 0; line-height: 1.3; }
+.recs .rec-list li:nth-child(even) { border-color: #f4c4bf; margin: 0 0 0 22px; }
+.recs .rec-list b { font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--coral-deep); }
+.recs .rec-list span { font-size: 13.5px; line-height: 1.35; color: var(--ink-soft); }
+.rec-tema { margin: 10px 0 2px; font-size: 12.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--teal-deep); }
+.rec-sec.verde h4, .recs .verde .rec-list b { color: var(--teal-deep); }
+.recs .verde .rec-list li { border-color: var(--teal); }
+.recs .verde .rec-list li:nth-child(even) { border-color: #cfe6da; }
+/* Para ouvir e para a mesa de Natal */
+.playlist { display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 12px; background: #fff; border: 2px solid var(--teal); border-radius: 16px; padding: 10px 14px; color: var(--teal-deep); text-decoration: none; min-width: 0; }
+.playlist svg { width: 40px; height: 40px; color: #1db954; }
+.playlist span { display: grid; gap: 1px; min-width: 0; }
+.playlist b { font-family: var(--display); font-weight: 500; font-size: 18px; line-height: 1.2; color: var(--teal-deep); }
+.playlist small { font-size: 13px; color: var(--ink-soft); }
+.playlist i { font-style: normal; font-size: 20px; color: var(--teal-deep); }
+.playlist:hover, .playlist:focus-visible { background: #f2faf7; }
+.cartao-resp { background: #fff; border: 2px dashed var(--teal); border-radius: 22px; padding: 16px; display: grid; gap: 12px; min-width: 0; }
+.cartao-resp .pares { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.cartao-resp .pares li { display: grid; gap: 6px; min-width: 0; }
+.cartao-resp .diz { margin: 0 34px 0 0; background: #fde9e6; color: var(--coral-deep); border-radius: 16px 16px 16px 4px; padding: 9px 12px; font-style: italic; font-size: 14px; line-height: 1.35; }
+.cartao-resp .resp { margin: 0 0 0 34px; background: #e8f4f1; color: var(--ink); border-radius: 16px 16px 4px 16px; padding: 9px 12px; font-size: 14px; line-height: 1.4; }
+.cartao-resp .resp b { display: block; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-deep); margin-bottom: 2px; }
+.cartao-tit { margin: 4px 0 0; font-family: var(--display); font-size: 19px; line-height: 1.2; color: var(--teal-deep); }
+.cartao-resp .dicas { margin: 0; padding-left: 18px; display: grid; gap: 5px; font-size: 14px; line-height: 1.4; color: var(--ink-soft); }
+.cartao-resp .dicas b { color: var(--ink); }
+.cartao-fim { margin: 2px 0 0; text-align: center; font-weight: 600; color: var(--coral-deep); }
+/* Roleta: o gesto vem dentro de um presente */
+.gift { width: 100%; display: grid; justify-items: center; gap: 10px; }
+.gift-box { position: relative; width: 124px; height: 116px; padding: 0; border: 0; background: transparent; cursor: pointer; animation: abana 1.8s ease-in-out infinite; }
+.gift-box .box { position: absolute; left: 12px; right: 12px; bottom: 0; height: 70px; border-radius: 8px; background: var(--coral); }
+.gift-box .lid { position: absolute; left: 4px; right: 4px; top: 26px; height: 24px; border-radius: 7px; background: var(--coral-deep); z-index: 2; transition: transform .6s cubic-bezier(.3, 1.4, .5, 1), opacity .6s; }
+.gift-box .lid::before, .gift-box .lid::after { content: ""; position: absolute; top: -21px; width: 24px; height: 20px; border: 6px solid var(--pine); }
+.gift-box .lid::before { left: calc(50% - 32px); border-radius: 50% 50% 0 50%; transform: rotate(-18deg); }
+.gift-box .lid::after { right: calc(50% - 32px); border-radius: 50% 50% 50% 0; transform: rotate(18deg); }
+.gift-box .ribbon { position: absolute; left: 50%; top: 26px; bottom: 0; width: 14px; margin-left: -7px; background: var(--pine); z-index: 3; transition: opacity .3s; }
+.gift-box.aberto { animation: none; }
+.gift-box.aberto .lid { transform: translate(-20px, -48px) rotate(-28deg); opacity: 0; }
+.gift-box.aberto .ribbon { opacity: 0; }
+@keyframes abana { 0%, 68%, 100% { transform: rotate(0); } 75% { transform: rotate(-6deg); } 82% { transform: rotate(5deg); } 89% { transform: rotate(-3deg); } }
+.gift-hint { margin: 0; font-weight: 600; text-align: center; }
+/* Escolha de língua */
+.lang { position: absolute; top: 14px; right: max(14px, env(safe-area-inset-right, 0px)); z-index: 2; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255, 255, 255, .28); }
+.lang button { border: 0; background: transparent; color: #fff; font: 700 13px var(--body); letter-spacing: .04em; padding: 6px 11px; border-radius: 999px; cursor: pointer; }
+.lang button[aria-pressed="true"] { background: #fff; color: var(--coral-deep); }
+@media (prefers-reduced-motion: reduce) {
+  .gift-box, .ceu svg, .tile.just .stamp i, .hub i, .eyes i { animation: none; }
+  .gift-box .lid, #wheel { transition: none; }
+  .tile, .tile.just .stamp { transition: none; animation: none; }
+  html { scroll-behavior: auto; }
+}
+</style>
+</head>
+<body>
+
+<div class="ceu" aria-hidden="true">
+  <svg class="est" viewBox="-1 -1 2 2" style="left:9%;top:60px;width:20px;--d:7s"><path d="M0-1Q.12-.12 1 0Q.12 .12 0 1Q-.12 .12-1 0Q-.12-.12 0-1Z"/></svg>
+  <svg class="est" viewBox="-1 -1 2 2" style="right:12%;top:150px;width:14px;--d:5.5s;--a:-2s"><path d="M0-1Q.12-.12 1 0Q.12 .12 0 1Q-.12 .12-1 0Q-.12-.12 0-1Z"/></svg>
+  <svg class="floco" viewBox="-12 -12 24 24" style="right:7%;top:40px;width:34px;--d:10s;--a:-3s"><path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5M-2-8L0-6L2-8M-2 8L0 6L2 8"/></svg>
+  <svg class="floco" viewBox="-12 -12 24 24" style="left:6%;top:230px;width:24px;--d:8s;--a:-5s"><path d="M0-10V10M-8.7-5L8.7 5M-8.7 5L8.7-5M-2-8L0-6L2-8M-2 8L0 6L2 8"/></svg>
+  <svg class="est rosa" viewBox="-1 -1 2 2" style="left:4%;top:45%;width:16px;--d:6.5s;--a:-4s"><path d="M0-1Q.12-.12 1 0Q.12 .12 0 1Q-.12 .12-1 0Q-.12-.12 0-1Z"/></svg>
+  <svg class="est rosa" viewBox="-1 -1 2 2" style="right:5%;top:72%;width:20px;--d:8s;--a:-1s"><path d="M0-1Q.12-.12 1 0Q.12 .12 0 1Q-.12 .12-1 0Q-.12-.12 0-1Z"/></svg>
+  <svg class="bal" viewBox="0 0 110 86" stroke="#ea8a7e" style="right:-14px;top:34%;width:100px;--d:10s"><path d="M30 40C18 40 12 28 22 20C24 8 42 4 52 12C60 2 82 4 86 16C100 16 106 32 96 40C100 52 84 60 72 54C64 62 44 62 38 54C24 58 18 46 30 40Z"/><circle cx="24" cy="68" r="5"/><circle cx="13" cy="79" r="3"/></svg>
+  <svg class="bal" viewBox="0 0 120 90" stroke="#5aa9b8" style="left:-18px;top:62%;width:96px;--d:11s;--a:-4s"><path d="M22 10H98Q112 10 112 24V50Q112 64 98 64H46L28 82L32 64H22Q8 64 8 50V24Q8 10 22 10Z"/><circle class="olho" cx="88" cy="26" r="3.4" fill="#5aa9b8"/><circle class="olho" cx="98" cy="26" r="3.4" fill="#5aa9b8"/></svg>
+</div>
+
+<header class="hero">
+  <div class="lang" role="group" aria-label="Língua / Language">
+    <button type="button" data-l="pt" aria-pressed="true" lang="pt-PT">PT</button>
+    <button type="button" data-l="en" aria-pressed="false" lang="en">EN</button>
+  </div>
+  <div class="hero-inner">
+    <img class="logo" src="assets/logo-mindpartner-branco.png" alt="MindPartner">
+    <h1>MindBingo</h1>
+    <p class="kicker">Cada casa cuida de uma parte de ti 🤍</p>
+    <p class="dates">Pequenos gestos para levares contigo para 2027.</p>
+  </div>
+</header>
+
+<main>
+  <div class="aviso aviso-app" id="avisoApp" hidden>
+    <p id="avisoAppTxt">Estás a abrir o bingo dentro de outra app, onde o teu progresso se pode perder. Abre-o no navegador do telemóvel para o guardares.</p>
+    <button class="btn" id="abrirNav" type="button">Abrir no navegador</button>
+    <p id="abrirNavIos" hidden>Se não abriu, toca em ⋯ ou no ícone de partilha e escolhe «Abrir no navegador» (pode aparecer como «Abrir no Safari» ou «Abrir no Chrome»).</p>
+  </div>
+  <p class="aviso" id="avisoGuardar" hidden>Neste navegador o progresso não fica guardado. Para voltares e encontrares tudo como deixaste, abre o link no Chrome ou no Safari.</p>
+  <section class="porque" aria-labelledby="pqTitle">
+    <h2 id="pqTitle">Um bingo para jogar contigo</h2>
+    <p>No Natal e nesta altura de fim de ano, juntamo-nos à volta da mesa e os jogos voltam a aparecer: as cartas, o dominó, o bingo da família. A MindPartner também quer participar e jogar contigo!</p>
+    <p>Por isso preparámos este pequeno jogo: um bingo em que cada casa é um gesto de cuidado, para ti e para quem está à tua volta. 🎄</p>
+  </section>
+
+  <details class="how">
+    <summary>Como se joga?</summary>
+    <div class="how-body">
+    <ol class="steps">
+      <li><i>1</i><p><b>Escolhe uma casa</b><span>Começa pela que te chamar mais. Não há ordem certa.</span></p></li>
+      <li><i>2</i><p><b>Vive o desafio</b><span>Uns são para ti, outros para viveres com alguém. Os pequenos momentos também contam.</span></p></li>
+      <li><i>3</i><p><b>Marca a casa</b><span>Se quiseres, guarda uma palavra sobre o momento. Fica só para ti.</span></p></li>
+      <li><i>4</i><p><b>Faz linha</b><span>Quatro casas seguidas, em qualquer direção, abrem uma surpresa.</span></p></li>
+    </ol>
+    <p class="note">Este bingo nasce no Natal, mas não tem prazo. Vai ao teu ritmo, quando fizer sentido para ti. Se um desafio não encaixar no teu momento, cada casa tem uma alternativa. 💙</p>
+    </div>
+  </details>
+
+  <div class="card-panel">
+    <div class="status" aria-live="polite">
+      <strong id="count">0 de 16</strong>
+      <span id="lineCount">Faz 4 casas em linha</span>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="guardar-row">
+      <button class="btn ghost" id="guardarBtn" type="button">Guardar o meu progresso</button>
+      <span class="guardar-msg" id="guardarMsg" role="status"></span>
+    </div>
+    <p class="guardar-info" id="guardarInfo">O teu progresso fica guardado neste telemóvel, no sítio onde estás a jogar. Para o encontrares, volta sempre pelo mesmo caminho.</p>
+    <p class="guardar-info" id="guardarDica"><b>Dica:</b> abre o bingo no Chrome ou no Safari e adiciona-o aos favoritos ou ao ecrã principal. Assim voltas sempre ao teu cartão.</p>
+    <div class="banner" id="bingoBanner" role="status" hidden>
+      <p><b id="bannerTitle">Bingo!</b><span id="bannerText">Abriste o vídeo de respiração.</span></p>
+      <a class="btn alt" href="#premios">Ver recompensa</a>
+    </div>
+  </div>
+
+  <section class="quote" aria-label="Frase MindPartner">
+    <img class="deco" src="assets/balao-simples.png" alt="">
+    <p>Só podes estar bem se fores gentil contigo também.</p>
+    <span class="eyes" aria-hidden="true"><i></i><i></i></span>
+  </section>
+
+  <section id="premios">
+    <img class="sec-deco" src="assets/onda.png" alt="">
+    <h2>O que vais desbloquear</h2>
+    <ol class="ladder">
+      <li class="reward" data-need="1">
+        <div class="reward-top"><span class="mark">1.ª linha</span><span class="state">Fechado</span></div>
+        <h3>Respira e abranda</h3>
+        <p>Um exercício de respiração guiado pela equipa MindPartner, com legendas, para abrandares e voltares a ti em poucos minutos, sempre que precisares.</p>
+        <div class="video-wrap" data-prize hidden>
+          <video id="vRespira" src="assets/respiracao.mp4" poster="assets/respiracao-capa.jpg" controls playsinline preload="metadata" aria-label="Vídeo: exercício de respiração com legendas"></video>
+          <div class="prize-box video" id="vRespiraFalta" hidden><span class="play" aria-hidden="true"></span><span>O vídeo de respiração entra aqui em breve.</span></div>
+        </div>
+      </li>
+      <li class="reward" data-need="2">
+        <div class="reward-top"><span class="mark">2.ª linha</span><span class="state">Fechado</span></div>
+        <h3>As nossas recomendações</h3>
+        <p>Os livros, o filme, os jogos e a música que a equipa MindPartner recomenda para estes dias, e algumas respostas para os comentários mais difíceis à mesa de Natal.</p>
+        <div class="recs" data-prize hidden>
+          <div class="rec-sec">
+            <h4>Para ler</h4>
+            <p>Os livros que te ajudam a perceber melhor o que sentes e a cuidar de ti. 📚</p>
+            <p class="rec-tema">Para seres mais gentil contigo</p>
+            <ul class="rec-list">
+              <li><b>Autocompaixão</b><span>Kristin Neff</span></li>
+              <li><b>A Coragem de Ser Imperfeito</b><span>Brené Brown</span></li>
+              <li><b>A Imperfeição é uma Virtude</b><span>Brené Brown</span></li>
+            </ul>
+            <p class="rec-tema">Para quando a ansiedade aperta</p>
+            <ul class="rec-list">
+              <li><b>Desconstruindo a Ansiedade</b><span>Judson Brewer</span></li>
+              <li><b>Mindfulness: Atenção Plena</b><span>Mark Williams e Danny Penman</span></li>
+            </ul>
+            <p class="rec-tema">Para as relações e a vida</p>
+            <ul class="rec-list">
+              <li><b>O Homem em Busca de um Sentido</b><span>Viktor E. Frankl</span></li>
+              <li><b>Talvez Devesses Falar com Alguém</b><span>Lori Gottlieb</span></li>
+            </ul>
+          </div>
+          <div class="rec-sec">
+            <h4>Para ver</h4>
+            <p>Um filme para veres em família. 🎬</p>
+            <ul class="rec-list">
+              <li><b>Divertida-Mente</b><span>Uma boa porta para conversarem sobre todas as emoções, as alegres e as difíceis.</span></li>
+            </ul>
+          </div>
+          <div class="rec-sec verde">
+            <h4>Para jogar</h4>
+            <p>Os jogos que juntam toda a gente à volta da mesa. 🎲</p>
+            <ul class="rec-list">
+              <li><b>Dixit</b><span>Cartas ilustradas e muita imaginação: cada um conta uma história e os outros adivinham.</span></li>
+              <li><b>Ekipas</b><span>Um jogo para jogar em equipas, com muitas gargalhadas.</span></li>
+              <li><b>Rummy</b><span>O clássico das peças numeradas, para jogar com várias gerações.</span></li>
+            </ul>
+          </div>
+          <div class="rec-sec">
+            <h4>Para ouvir</h4>
+            <p>A playlist da equipa MindPartner para estes dias, para pores a tocar enquanto cozinhas, embrulhas presentes ou simplesmente descansas. 🎶</p>
+            <a class="playlist" href="https://open.spotify.com/playlist/1aXI1BBct6XpwIMvxkRWjo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 8-.8 11.2 1M7.2 12.4c3.1-.9 6.4-.6 9.1.9M7.8 15.3c2.5-.6 5-.4 7.1.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><span><b>Jamming with MindPartner</b><small>Abrir a playlist no Spotify</small></span><i aria-hidden="true">↗</i></a>
+          </div>
+          <div class="rec-sec">
+            <h4>Para a mesa de Natal</h4>
+            <p>Há comentários que voltam todos os anos. Os psicólogos da MindPartner deixam-te algumas respostas para os enfrentares com assertividade: com calma, com firmeza e com respeito. 💬</p>
+            <div class="cartao-resp">
+              <ol class="pares"><li><p class="diz">«Ai, não achas que precisavas de perder uns quilinhos?»</p><p class="resp"><b>Podes responder:</b> «Percebo que estejas preocupado(a) com a minha saúde, mas é um assunto que me deixa desconfortável, por isso peço-te que não falemos mais nisto. Estou a cuidar de mim de uma forma que me faz sentir bem.»</p></li><li><p class="diz">«Então, quando é que arranjas alguém para a tua vida?»</p><p class="resp"><b>Podes responder:</b> «Estou a viver no meu tempo e a decidir o que é melhor para mim. Cada um tem o seu ritmo, e eu estou bem com as minhas decisões.»</p></li><li><p class="diz">«O teu primo já tem um emprego fantástico, uma relação… E tu, como vais?»</p><p class="resp"><b>Podes responder:</b> «Fico muito feliz pelo meu primo, mas as minhas escolhas são diferentes das dele. E estou feliz com elas!»</p></li><li><p class="diz">«Quando é que tens filhos? O tempo está a passar!»</p><p class="resp"><b>Podes responder:</b> «Percebo a preocupação, mas essa é uma escolha que só eu posso fazer na minha vida.»</p></li></ol>
+              <p class="cartao-tit">Dicas para lidar com comentários desconfortáveis</p>
+              <ul class="dicas"><li><b>Respira fundo:</b> não deixes que a pressão tome conta de ti.</li><li><b>Sê firme, mas respeitoso(a):</b> podes manter os teus limites sem seres agressivo(a).</li><li><b>Redireciona a conversa</b> para um tema mais positivo.</li><li><b>Diz não sem culpa:</b> não tens de justificar a tua vida a ninguém.</li><li><b>Cria uma rede de apoio</b> para além da tua família.</li></ul>
+              <p class="cartao-fim">«Prefiro não falar disso hoje» também é uma resposta completa. 🤍</p>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="reward" data-need="3">
+        <div class="reward-top"><span class="mark">3.ª linha</span><span class="state">Fechado</span></div>
+        <h3>Roleta do autocuidado</h3>
+        <p>Sempre que precisares de uma pausa, gira a roleta e abre o presente que te calhar: lá dentro está um pequeno gesto para cuidares de ti. Podes girar as vezes que quiseres!</p>
+        <div class="roulette" data-prize hidden>
+          <div class="wheel-wrap">
+            <span class="pointer" aria-hidden="true"></span>
+            <span class="hub" aria-hidden="true"><i></i><i></i></span>
+            <canvas id="wheel" width="560" height="560" role="img" aria-label="Roleta com 12 gestos de autocuidado escondidos"></canvas>
+          </div>
+          <div class="legend"><span style="--c: #7fae98">Mente</span><span style="--c: #ea7070">Emoções</span><span style="--c: #f6c4c4">Corpo</span></div>
+          <button class="btn" id="spin" type="button">Girar a roleta</button>
+          <div class="gift" id="gift" hidden>
+            <button class="gift-box" id="giftOpen" type="button" aria-label="Abrir o presente e descobrir o teu pequeno gesto">
+              <span class="lid"></span><span class="box"></span><span class="ribbon"></span>
+            </button>
+            <p class="gift-hint">Tens um pequeno gesto à tua espera. Toca no presente para o abrires!</p>
+          </div>
+          <div class="spin-result" id="spinResult" aria-live="polite" hidden>
+            <span class="tag" id="spinTag"></span>
+            <b id="spinTitle"></b>
+            <p id="spinText"></p>
+            <p class="why" id="spinWhy"></p>
+          </div>
+        </div>
+      </li>
+      <li class="reward" data-need="4">
+        <div class="reward-top"><span class="mark">4.ª linha</span><span class="state">Fechado</span></div>
+        <h3>Volta ao presente</h3>
+        <p>Um exercício de grounding guiado pela equipa MindPartner, o 5-4-3-2-1: usas os cinco sentidos para voltares ao aqui e agora quando a cabeça acelera ou a ansiedade aperta.</p>
+        <div class="video-wrap" data-prize hidden>
+          <video id="vGround" src="assets/grounding.mp4" poster="assets/grounding-capa.jpg" controls playsinline preload="metadata" aria-label="Vídeo: exercício de grounding 5-4-3-2-1 com legendas"></video>
+          <div class="prize-box video" id="vGroundFalta" hidden><span class="play" aria-hidden="true"></span><span>O vídeo de grounding entra aqui em breve.</span></div>
+        </div>
+      </li>
+      <li class="reward" data-need="full">
+        <div class="reward-top"><span class="mark">Casa cheia</span><span class="state">Fechado</span></div>
+        <h3>O meu 2027, mês a mês</h3>
+        <p>Um diário para 2027, para imprimires, com duas páginas por mês. Em cada mês encontras uma dica da MindPartner, espaços para escreveres o que esse mês te trouxe, de bom, de desafiante ou de difícil, e um momento de pausa só para ti. É somente um espaço para sentires, refletires e perceberes o que precisas, sem respostas certas nem erradas.</p>
+        <div class="prize-box diary" data-prize hidden><a href="https://drive.google.com/uc?export=download&amp;id=1hWMuE3pYX8zgON6Id-4rbawrG8JNzHKE" target="_blank" rel="noopener"><img src="assets/diario-capa.jpg" alt="Capa do diário O meu 2027, mês a mês" width="253" height="358"><span>Descarregar o diário (PDF, 36 páginas)</span></a></div>
+      </li>
+    </ol>
+  </section>
+
+  <section id="memorias">
+    <img class="deco" src="assets/baloes-varios.png" alt="">
+    <h2>O que já cuidaste</h2>
+    <p>Cada casa que marcas fica guardada aqui, com o que quiseres escrever sobre ela. É só para ti.</p>
+    <p class="note">Muitas vezes, o que fazemos por nós e pelos outros passa sem darmos por isso. Voltar a ler estes momentos ajuda-te a reconhecer o caminho que fizeste, a perceber o que te faz bem e a lembrar-te disso nos dias mais difíceis.</p>
+    <p id="memHead"></p>
+    <ul class="mem" id="memList"></ul>
+    <div><button class="btn ghost" id="memMore" type="button" hidden></button></div>
+  </section>
+
+  <section class="contanos" id="contanos" aria-labelledby="ctTitle">
+    <h2 id="ctTitle">Conta-nos como correu</h2>
+    <p id="ctTxt">Gostávamos de saber como foi para ti. O formulário é anónimo: não pedimos nome nem email, e as notas que escreveste nunca são enviadas.</p>
+    <label class="ct-check"><input type="checkbox" id="ctPartilhar"> <span id="ctPartilharLbl">Quero partilhar o meu progresso com a MindPartner (casas, linhas e prémios)</span></label>
+    <a class="btn" id="ctBtn" href="https://docs.google.com/forms/d/135wcHBFXhIvYRX9XfHU-vRnxuOpoMWVkg1_mLtHxOI8/viewform" target="_blank" rel="noopener">Abrir o formulário</a>
+  </section>
+
+</main>
+
+<footer>
+  <p>O teu progresso e o que escreves ficam guardados neste dispositivo: quando voltares, encontras tudo como deixaste. Ninguém tem acesso ao que escreves, porque levamos a tua privacidade e confidencialidade muito a sério. 🫂</p>
+  <p>Esta época nem sempre é fácil.<br>Se precisares de falar, a MindPartner está aqui para ti: <b style="user-select: all; color: var(--ink);">team@mindpartner.pt</b></p>
+  <div class="tools">
+    <button class="btn ghost" id="reset" type="button">Recomeçar o cartão</button>
+  </div>
+</footer>
+
+<dialog id="sheet" aria-labelledby="sTitle">
+  <div class="sheet">
+    <div class="top">
+      <span class="tag" id="sTag"></span>
+      <button class="close" id="sClose" type="button">Fechar</button>
+    </div>
+    <h3 id="sTitle"></h3>
+    <p class="task" id="sTask"></p>
+    <p class="why"><b>Porque conta:</b> <span id="sWhy"></span></p>
+    <p class="more" id="sMore" hidden></p>
+    <button class="swap" id="sSwap" type="button">Este não dá? Vê a alternativa</button>
+    <p class="swap-text" id="sAlt" hidden></p>
+    <div class="notes" id="sNotes">
+      <label for="noteWho" id="whoWrap"><span id="whoLbl">Com quem?</span> <em>(opcional)</em>
+        <input id="noteWho" type="text" maxlength="40" autocomplete="off">
+      </label>
+      <label for="noteWord"><span id="wordLbl">Uma palavra sobre o momento</span> <em>(opcional)</em>
+        <input id="noteWord" type="text" maxlength="120" autocomplete="off">
+      </label>
+    </div>
+    <button class="btn" id="sDone" type="button">Já fiz</button>
+    <button class="btn ghost" id="sUnmark" type="button" hidden>Desmarcar casa</button>
+  </div>
+</dialog>
+
+<script>
+const T = { s: "Com os outros", m: "Para a tua mente", e: "Para as tuas emoções", c: "Para o teu corpo", l: "Casa livre" };
+const CASAS = [
+  ["s", "Marca um café", "Marca um café com alguém importante para ti: um amigo, um familiar ou um colega.", "Reservar tempo para alguém mostra-lhe que importa, e também te faz bem a ti.", "Se não der para um café, marca uma videochamada ou um passeio curto."],
+  ["m", "Pausa consciente", "Faz uma pausa de 5 minutos e repara na respiração, no corpo e no que te rodeia, sem julgar.", "Quando paramos com intenção, o corpo abranda o modo de alerta e é-nos mais fácil tomar consciência e sair do piloto automático.", "Se 5 minutos parecem muito, faz três respirações conscientes: inspira em 4 tempos e expira em 6.", "Uma pausa consciente não é uma pausa para fazer scroll nem para resolver outra tarefa. É um momento em que trazes a tua atenção para o presente, tal como ele é. Experimenta assim: senta-te confortavelmente, respira devagar e repara em três coisas que vês, duas que ouves e uma que sentes no corpo. Se a mente fugir, é normal. Volta com gentileza!"],
+  ["e", "Dá nome ao que sentes", "Faz uma pausa e, com curiosidade, repara no que estás a sentir hoje. Procura usar uma palavra mais precisa do que «bem» ou «mal».", "Nomear uma emoção ajuda a acalmá-la e a perceber melhor o que necessitas.", "Escreve três palavras sobre o teu dia, sem as julgar."],
+  ["c", "Mexe o corpo", "Mexe o corpo da forma que for mais fácil e prazerosa para ti: dançar, caminhar, fazer yoga ou andar de bicicleta.", "O movimento alivia a tensão acumulada e melhora o humor.", "Faz 5 minutos de alongamentos onde estiveres, até em casa."],
+  ["s", "Chamada adiada", "E se ligares a alguém de quem tens saudades?", "Ouvir uma voz aproxima mais do que trocar mensagens e faz-nos sentir em ligação com o outro.", "Se preferires, grava uma mensagem de voz."],
+  ["m", "Três obrigados", "Fecha os olhos, respira fundo e pensa em três coisas pelas quais te sentes grato(a) neste momento. Depois, diz «obrigado» a alguém que fez a diferença no teu ano.", "A gratidão ajuda-nos a reparar no que já temos e aproxima-nos de quem nos faz bem.", "Escreve as três coisas num papel e guarda-o num sítio onde o voltes a encontrar."],
+  ["c", "Desligar para dormir", "Larga os ecrãs 30 minutos antes de dormir e faz algo sereno: ler, alongar ou ouvir música calma.", "A luz e os estímulos dos ecrãs mantêm o cérebro em alerta. Abrandar antes ajuda a adormecer e a descansar melhor.", "Se 30 minutos parecem muito, começa por 10 e deixa o telemóvel fora do quarto."],
+  ["s", "Gesto gentil", "Faz um pequeno gesto por alguém, sem esperar nada em troca: oferecer um café, ajudar alguém a carregar os sacos das compras ou deixar um bilhete com uma mensagem surpresa.", "A gentileza faz bem a quem a recebe e a quem a dá.", "Na fila do supermercado ou do café, deixa passar à tua frente quem tiver menos coisas ou mais pressa."],
+  ["e", "Fala contigo com gentileza", "Quando a voz crítica aparecer, responde-lhe como responderias a um amigo: com compaixão!", "A autocompaixão acalma o nosso sistema nervoso e dá-nos mais segurança interna.", "Escreve uma coisa que fizeste bem esta semana, por mais pequena que seja."],
+  ["m", "Refeição sem ecrãs", "Faz uma refeição sem ecrãs, com alguém ou sozinho(a), e saboreia-a com calma.", "Comer com atenção ajuda a abrandar e a ouvir os sinais do corpo. Na companhia de alguém, abre espaço para a conversa e a conexão.", "Se não der uma refeição inteira, começa pelos primeiros 10 minutos sem telemóvel."],
+  ["l", "Esta casa é tua!", "Esta casa não tem desafio. Esta casa é livre! 💙 Descansa simplesmente ou faz aquilo que fizer mais sentido para ti e, se quiseres, escreve aqui o que fizeste.", "Parar também conta. Ter liberdade para escolher como descansar também!", ""],
+  ["s", "Como estás, mesmo?", "Pergunta a alguém «Como estás, mesmo?» e ouve, simplesmente, sem sentires a pressão de dar conselhos.", "Às vezes, ajudar é ouvir até ao fim. É ser um ouvido amigo.", "Pergunta-te a ti: «Como estou, mesmo?» e ouve a resposta que te dás a ti próprio(a), sem pressa."],
+  ["m", "Só porque sim", "Faz uma coisa só porque sabes que gostas e que funciona para ti: ler, ouvir música, cozinhar, desenhar ou jogar xadrez.", "O prazer sem objetivo também recarrega a mente!", "Ouve uma música de que gostes, do início ao fim, sem fazer mais nada."],
+  ["c", "Luz do dia", "Passa 15 minutos ao ar livre, com luz natural.", "A luz do dia e o ar livre ajudam o humor e o sono.", "Abre a janela e respira fundo durante 2 minutos."],
+  ["e", "Cuida de uma necessidade", "Pergunta-te do que necessitas hoje e dá-te a oportunidade de olhares com atenção para essa necessidade.", "Muitas vezes, reparamos mais nas necessidades dos outros do que nas nossas. Ouvir as tuas é uma forma de autocuidado e, curiosamente, de estares ainda mais pleno(a) nas tuas relações.", "Se não souberes claramente do que precisas, escreve de forma livre e vê o que sai: «Hoje fazia-me bem…»", "Pode ser descanso, silêncio, companhia, movimento, um abraço, comer com calma, dizer que não a alguma coisa ou pedir ajuda. Escolhe uma e dá-lhe espaço, nem que sejam somente 10 minutos!"],
+  ["s", "Joguem juntos", "Junta a família ou os amigos à volta da mesa para um jogo de tabuleiro ou de cartas. A equipa MindPartner recomenda o Dixit, o Ekipas ou o Rummy.", "Jogar em equipa dá-nos um objetivo comum, muitas gargalhadas e a sensação de pertencer a um grupo.", "Se não houver um jogo à mão, inventem um: adivinhas, mímica ou o clássico «Quem sou eu?»."]
+];
+
+const T_EN = { s: "With others", m: "For your mind", e: "For your emotions", c: "For your body", l: "Free square" };
+const CASAS_EN = [
+  ["s", "Plan a coffee", "Plan a coffee with someone important to you: a friend, a family member or a colleague.", "Setting aside time for someone shows them they matter, and it does you good too.", "If a coffee isn't possible, plan a video call or a short walk."],
+  ["m", "Mindful pause", "Take a 5-minute pause and notice your breathing, your body and what's around you, without judging.", "When we pause on purpose, the body eases out of alert mode and it becomes easier to notice what's going on and step out of autopilot.", "If 5 minutes feels like a lot, take three mindful breaths: breathe in for 4 counts and out for 6.", "A mindful pause isn't a break to scroll or to tackle another task. It's a moment when you bring your attention to the present, just as it is. Try it like this: sit comfortably, breathe slowly and notice three things you can see, two you can hear and one you can feel in your body. If your mind wanders, that's normal. Come back gently!"],
+  ["e", "Name what you feel", "Take a pause and, with curiosity, notice what you're feeling today. Try to find a more precise word than \"good\" or \"bad\".", "Naming an emotion helps calm it and helps you understand what you need.", "Write three words about your day, without judging them."],
+  ["c", "Move your body", "Move your body in whatever way feels easiest and most enjoyable: dancing, walking, doing yoga or cycling.", "Movement releases built-up tension and lifts your mood.", "Do 5 minutes of stretching wherever you are, even at home."],
+  ["s", "The call you've put off", "What if you called someone you miss?", "Hearing a voice brings us closer than exchanging messages and helps us feel connected.", "If you prefer, record a voice message."],
+  ["m", "Three thank-yous", "Close your eyes, take a deep breath and think of three things you feel grateful for right now. Then say \"thank you\" to someone who made a difference in your year.", "Gratitude helps us notice what we already have and brings us closer to the people who do us good.", "Write the three things on a piece of paper and keep it somewhere you'll find it again."],
+  ["c", "Switch off to sleep", "Put screens away 30 minutes before bed and do something calm: read, stretch or listen to gentle music.", "The light and stimulation from screens keep the brain on alert. Slowing down beforehand helps you fall asleep and rest better.", "If 30 minutes feels like a lot, start with 10 and leave your phone outside the bedroom."],
+  ["s", "A kind gesture", "Do a small gesture for someone, without expecting anything back: buy them a coffee, help someone carry their shopping or leave a note with a surprise message.", "Kindness does good to the person who receives it and to the person who gives it.", "In the queue at the supermarket or the café, let someone with fewer items or in more of a hurry go ahead of you."],
+  ["e", "Speak to yourself kindly", "When your inner critic shows up, answer it the way you'd answer a friend: with compassion!", "Self-compassion calms our nervous system and gives us a greater sense of inner safety.", "Write down one thing you did well this week, however small."],
+  ["m", "A screen-free meal", "Have a meal without screens, with someone or on your own, and savour it slowly.", "Eating mindfully helps you slow down and listen to your body's signals. With someone else, it makes room for conversation and connection.", "If a whole meal isn't possible, start with the first 10 minutes without your phone."],
+  ["l", "This square is yours!", "This square has no challenge. It's a free square! 💙 Simply rest, or do whatever makes most sense to you and, if you like, write here what you did.", "Stopping counts too. So does having the freedom to choose how to rest!", ""],
+  ["s", "How are you, really?", "Ask someone \"How are you, really?\" and simply listen, without feeling you have to give advice.", "Sometimes helping means listening all the way through. It's being a friendly ear.", "Ask yourself: \"How am I, really?\" and listen to your own answer, without rushing."],
+  ["m", "Just because", "Do something just because you know you enjoy it and it works for you: reading, listening to music, cooking, drawing or playing chess.", "Pleasure without a purpose recharges the mind too!", "Listen to a song you like from start to finish, without doing anything else."],
+  ["c", "Daylight", "Spend 15 minutes outdoors, in natural light.", "Daylight and fresh air help your mood and your sleep.", "Open the window and breathe deeply for 2 minutes."],
+  ["e", "Look after a need", "Ask yourself what you need today and give yourself the chance to pay real attention to that need.", "We often notice other people's needs more than our own. Listening to yours is a form of self-care and, curiously, helps you be even more present in your relationships.", "If you're not sure what you need, write freely and see what comes out: \"Today it would do me good to…\"", "It could be rest, silence, company, movement, a hug, eating slowly, saying no to something or asking for help. Choose one and give it space, even if it's only 10 minutes!"],
+  ["s", "Play together", "Gather your family or friends around the table for a board game or a card game. The MindPartner team recommends Dixit, Ekipas or Rummy.", "Playing as a team gives us a shared goal, lots of laughter and the feeling of belonging to a group.", "If there's no game to hand, make one up: riddles, charades or the classic \"Who am I?\"."]
+];
+const ROLETA_EN = [
+  ["Look far away", "For your mind", "Look away from the screen, open the window and gaze at the horizon for 1 minute. What do you notice?", "Looking into the distance rests your eyes and gives your mind a break from what's close and feels urgent."],
+  ["Water", "For your body", "Drink a glass of water slowly, paying attention to this simple gesture.", "A hydrated body tires less and helps you think more clearly."],
+  ["A happy memory", "For your emotions", "Close your eyes and relive, in detail, a memory that makes you smile.", "Revisiting a good moment gives you back a little of what you felt back then."],
+  ["Doodle", "For your mind", "Doodle or draw freely for 5 minutes, with no goal.", "Doodling without a goal releases tension and lets your mind wander without pressure."],
+  ["Feet on the ground", "For your body", "Take off your shoes and feel your feet on the floor for 1 minute. What do you feel?", "Feeling the ground brings you back to your body and to the present moment."],
+  ["Self-hug", "For your emotions", "Hug yourself for 30 seconds, the way you'd hug someone you love. Stay with the feeling of your arms around your body.", "Gentle touch, even your own, helps your body feel safe and calm down."],
+  ["No alerts", "For your mind", "Silence your notifications for 30 minutes.", "Fewer interruptions give your mind room to rest and to focus."],
+  ["Scent", "For your body", "Mindfully smell something you like: coffee, an orange, a hand cream.", "The scents we love bring back good memories and help us slow down."],
+  ["Laugh", "For your emotions", "Watch or remember something that makes you really laugh.", "Laughter eases tension and brings us closer to the people we share it with."],
+  ["Tidy up", "For your mind", "Tidy one small thing around you: a drawer, your desk, your bag.", "Putting one small thing in order gives a quick sense of lightness and control."],
+  ["Massage", "For your body", "Massage your hands, neck or temples (the sides of your head, between your eyes and ears) for 2 minutes.", "Massaging tense areas helps your muscles let go of what they've been holding."],
+  ["Let it go", "For your emotions", "Write down what's weighing on you and set it aside for today.", "Putting what weighs on you on paper helps your mind let go, even if only for today."]
+];
+let LANG = "pt";
+try {
+  const guardada = localStorage.getItem("mp-bingo-lang");
+  LANG = guardada === "en" || guardada === "pt" ? guardada : (/^pt/i.test(navigator.language || "pt") ? "pt" : "en");
+} catch (e) {}
+const tr = (pt, en) => LANG === "en" ? en : pt;
+const casas = () => LANG === "en" ? CASAS_EN : CASAS;
+const tipos = () => LANG === "en" ? T_EN : T;
+
+function linhas() {
+  const out = [];
+  for (let i = 0; i < 4; i++) {
+    out.push([0, 1, 2, 3].map(j => i * 4 + j));
+    out.push([0, 1, 2, 3].map(j => j * 4 + i));
+  }
+  out.push([0, 5, 10, 15], [3, 6, 9, 12]);
+  return out;
+}
+const LINHAS = linhas();
+const CHAVE = "mp-bingo-natal-2026-v2";
+const valido = n => Number.isInteger(n) && n >= 0 && n < 16;
+
+/* Progresso: fica no próprio dispositivo, em duas cópias (localStorage e IndexedDB),
+   para que uma limpeza ou falha de uma delas não apague o cartão. */
+const temLocal = (() => { try { localStorage.setItem("__mp", "1"); localStorage.removeItem("__mp"); return true; } catch (e) { return false; } })();
+function abrirIDB() {
+  return new Promise((ok, falha) => {
+    try {
+      const req = indexedDB.open("mindbingo", 1);
+      req.onupgradeneeded = () => req.result.createObjectStore("estado");
+      req.onsuccess = () => ok(req.result);
+      req.onerror = () => falha(req.error);
+    } catch (e) { falha(e); }
+  });
+}
+let idb = null;
+const idbPronto = abrirIDB().then(d => (idb = d)).catch(() => null);
+function idbLer() {
+  return idbPronto.then(d => d && new Promise(ok => {
+    try {
+      const r = d.transaction("estado").objectStore("estado").get(CHAVE);
+      r.onsuccess = () => ok(r.result || null); r.onerror = () => ok(null);
+    } catch (e) { ok(null); }
+  }));
+}
+function idbGravar(txt) {
+  idbPronto.then(d => { if (!d) return; try { d.transaction("estado", "readwrite").objectStore("estado").put(txt, CHAVE); } catch (e) {} });
+}
+function interpretar(txt) {
+  try {
+    const v = JSON.parse(txt || "{}");
+    return {
+      feitas: new Set((v.feitas || []).filter(valido)),
+      notas: v.notas && typeof v.notas === "object" ? v.notas : {},
+      gesto: Number.isInteger(v.gesto) && v.gesto >= 0 && v.gesto < 12 ? v.gesto : null,
+      t: Number(v.t) || 0
+    };
+  } catch (e) { return { feitas: new Set(), notas: {}, gesto: null, t: 0 }; }
+}
+function ler() {
+  let txt = null;
+  try { txt = localStorage.getItem(CHAVE); } catch (e) {}
+  return interpretar(txt);
+}
+function guardar() {
+  const txt = JSON.stringify({ feitas: [...feitas], notas, gesto: sorteado, t: Date.now() });
+  try { localStorage.setItem(CHAVE, txt); } catch (e) {}
+  idbGravar(txt);
+}
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+
+let { feitas, notas, gesto: gestoGuardado, t: tGuardado } = ler();
+let aberta = null;
+const $ = id => document.getElementById(id);
+const board = $("board");
+
+CASAS.forEach((c, i) => {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = "tile" + (c[0] === "l" ? " free" : "");
+  b.dataset.i = i;
+  b.innerHTML = '<span class="num">' + (i + 1) + '</span><span>' + c[1] + '</span><span class="stamp" aria-hidden="true"><i></i><i></i></span>';
+  b.addEventListener("click", () => abrir(i));
+  board.appendChild(b);
+});
+
+const completas = () => LINHAS.filter(l => l.every(n => feitas.has(n)));
+
+function pintar(nova) {
+  const lin = completas();
+  const naLinha = new Set(lin.flat());
+  [...board.children].forEach((b, i) => {
+    const f = feitas.has(i);
+    b.classList.toggle("done", f);
+    b.classList.toggle("line", naLinha.has(i));
+    b.classList.toggle("just", i === nova);
+    b.setAttribute("aria-pressed", f);
+    b.children[1].textContent = casas()[i][1];
+    b.setAttribute("aria-label", tr("Casa ", "Square ") + (i + 1) + ": " + casas()[i][1] + (f ? tr(", feita", ", done") : ""));
+  });
+  const n = feitas.size;
+  const L = lin.length;
+  $("count").textContent = n + tr(" de 16", " of 16");
+  $("lineCount").textContent = L === 0 ? tr("Faz 4 casas em linha", "Get 4 squares in a row") : L === 1 ? tr("1 linha feita", "1 line done") : L + tr(" linhas feitas", " lines done");
+
+  const cheia = n === 16;
+  $("bingoBanner").hidden = L === 0;
+  $("bannerTitle").textContent = cheia ? tr("Cartão completo!", "Full card!") : "Bingo!";
+  $("bannerText").textContent = cheia ? tr("Fizeste as 16 casas e abriste o teu diário para 2027. Obrigado por cuidares de ti por inteiro.", "You've done all 16 squares and unlocked your diary for 2027. Thank you for taking care of all of you.")
+    : L === 1 ? tr("Abriste o exercício de respiração.", "You've unlocked the breathing exercise.")
+    : L === 2 ? tr("Abriste as nossas recomendações.", "You've unlocked our recommendations.")
+    : L === 3 ? tr("Abriste a roleta do autocuidado.", "You've unlocked the self-care wheel.")
+    : L === 4 ? tr("Abriste o exercício de grounding.", "You've unlocked the grounding exercise.")
+    : tr("Já tens " + L + " linhas. Completa o cartão para abrires o teu diário para 2027.", "You have " + L + " lines. Complete the card to unlock your diary for 2027.");
+
+  document.querySelectorAll(".reward").forEach(r => {
+    const need = r.dataset.need;
+    const open = need === "full" ? cheia : L >= Number(need);
+    r.classList.toggle("open", open);
+    r.querySelector(".state").textContent = open ? tr("Aberto", "Unlocked") : tr("Fechado", "Locked");
+    r.querySelector("[data-prize]").hidden = !open;
+  });
+  pintarMemorias();
+}
+
+const MEM_VISIVEIS = 6;
+let memTodos = false;
+function pintarMemorias() {
+  const itens = [...feitas].sort((a, b) => a - b);
+  const pessoas = new Set(itens.map(i => (notas[i] && notas[i].q || "").trim().toLowerCase()).filter(Boolean));
+  const k = itens.length;
+  $("memHead").textContent = k === 0 ? tr("À medida que marcas casas, os teus momentos ficam aqui.", "As you mark squares, your moments will appear here.")
+    : (k === 1 ? tr("Já cuidaste de ti em 1 momento", "You've taken care of yourself in 1 moment") : tr("Já cuidaste de ti em " + k + " momentos", "You've taken care of yourself in " + k + " moments"))
+      + (pessoas.size === 0 ? "." : pessoas.size === 1 ? tr(" e foste ao encontro de 1 pessoa.", " and reached out to 1 person.") : tr(" e foste ao encontro de " + pessoas.size + " pessoas.", " and reached out to " + pessoas.size + " people."));
+  const ul = $("memList");
+  ul.textContent = "";
+  ul.hidden = k === 0;
+  itens.forEach((i, idx) => {
+    const n = notas[i] || {};
+    const li = document.createElement("li");
+    li.hidden = !memTodos && idx >= MEM_VISIVEIS;
+    const d = document.createElement("em");
+    d.className = "dim";
+    d.textContent = tipos()[casas()[i][0]];
+    li.appendChild(d);
+    const b = document.createElement("b");
+    b.textContent = casas()[i][1];
+    li.appendChild(b);
+    if (casas()[i][0] !== "l") {
+      const t = document.createElement("small");
+      t.textContent = casas()[i][2];
+      li.appendChild(t);
+    }
+    const det = [n.q ? tr("Com ", "With ") + n.q : "", n.p ? "«" + n.p + "»" : ""].filter(Boolean).join(" · ");
+    if (det) {
+      const sp = document.createElement("span");
+      sp.textContent = det;
+      li.appendChild(sp);
+    }
+    ul.appendChild(li);
+  });
+  const extra = k - MEM_VISIVEIS;
+  $("memMore").hidden = extra <= 0;
+  $("memMore").textContent = memTodos ? tr("Mostrar menos", "Show less") : tr("Ver todos (", "See all (") + k + ")";
+}
+
+function abrir(i) {
+  aberta = i;
+  const c = casas()[i];
+  $("sTag").textContent = tipos()[c[0]];
+  $("sTitle").textContent = c[1];
+  $("sTask").textContent = c[2];
+  $("sWhy").textContent = c[3];
+  $("sAlt").textContent = c[4];
+  $("sAlt").hidden = true;
+  $("sSwap").hidden = !c[4];
+  const feita = feitas.has(i);
+  const n = notas[i] || {};
+  $("noteWho").value = n.q || "";
+  $("whoWrap").hidden = c[0] !== "s";
+  $("noteWord").value = n.p || "";
+  $("sNotes").hidden = false;
+  $("wordLbl").textContent = c[0] === "l" ? tr("O que fizeste?", "What did you do?") : tr("Uma palavra sobre o momento", "A word about the moment");
+  $("sMore").textContent = c[5] || "";
+  $("sMore").hidden = !c[5];
+  $("sDone").textContent = feita ? tr("Guardar", "Save") : tr("Já fiz", "I did it");
+  $("sUnmark").hidden = !feita;
+  $("sheet").showModal();
+}
+
+$("sSwap").addEventListener("click", () => { $("sAlt").hidden = false; $("sSwap").hidden = true; });
+$("sClose").addEventListener("click", () => $("sheet").close());
+$("sheet").addEventListener("click", e => { if (e.target === $("sheet")) $("sheet").close(); });
+function fechar(i, antes) {
+  guardar();
+  $("sheet").close();
+  pintar(feitas.has(i) ? i : null);
+  if (completas().length > antes) { $("bingoBanner").scrollIntoView({ block: "nearest" }); voar(); }
+}
+$("sDone").addEventListener("click", () => {
+  const i = aberta, antes = completas().length;
+  const q = CASAS[i][0] === "s" ? $("noteWho").value.trim() : "", p = $("noteWord").value.trim();
+  if (q || p) notas[i] = { q, p }; else delete notas[i];
+  feitas.add(i);
+  fechar(i, antes);
+});
+$("sUnmark").addEventListener("click", () => {
+  const i = aberta, antes = completas().length;
+  feitas.delete(i);
+  delete notas[i];
+  fechar(i, antes);
+});
+
+let aConfirmar = false;
+$("reset").addEventListener("click", () => {
+  if (!aConfirmar) {
+    aConfirmar = true;
+    $("reset").textContent = tr("Toca outra vez para apagar", "Tap again to clear");
+    setTimeout(() => { aConfirmar = false; $("reset").textContent = tr("Recomeçar o cartão", "Start the card over"); }, 4000);
+    return;
+  }
+  aConfirmar = false;
+  $("reset").textContent = tr("Recomeçar o cartão", "Start the card over");
+  feitas = new Set();
+  notas = {};
+  sorteado = null;
+  $("spinResult").hidden = true;
+  $("gift").hidden = true;
+  guardar();
+  pintar(null);
+});
+
+$("memMore").addEventListener("click", () => {
+  memTodos = !memTodos;
+  pintarMemorias();
+  if (!memTodos) $("memorias").scrollIntoView({ block: "start" });
+});
+
+const BALOES = ["assets/balao-simples.png", "assets/balao-retangulos.png", "assets/balao-pensamento.png", "assets/balao-estrela.png", "assets/baloes-dois.png"];
+function voar() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  for (let k = 0; k < 7; k++) {
+    const img = document.createElement("img");
+    img.src = BALOES[k % BALOES.length];
+    img.alt = "";
+    img.className = "voo";
+    img.style.left = (5 + Math.random() * 80) + "vw";
+    img.style.width = (60 + Math.random() * 60) + "px";
+    img.style.animationDelay = (k * 0.12) + "s";
+    img.style.setProperty("--rot", (Math.random() * 30 - 15) + "deg");
+    document.body.appendChild(img);
+    setTimeout(() => img.remove(), 3400);
+  }
+}
+
+const ROLETA = [
+  ["Olha longe", "Para a tua mente", "Afasta os olhos do ecrã, abre a janela e olha para o horizonte durante 1 minuto. No que reparas?", "Olhar ao longe descansa os olhos e dá à mente uma pausa do que está perto e parece urgente."],
+  ["Água", "Para o teu corpo", "Bebe um copo de água, devagar, com atenção a este gesto simples.", "Um corpo hidratado cansa-se menos e ajuda-te a pensar com mais clareza."],
+  ["Memória feliz", "Para as tuas emoções", "Fecha os olhos e revive, com detalhe, uma memória que te faça sorrir.", "Revisitar um bom momento devolve-te um pouco do que sentiste nessa altura."],
+  ["Rabisca", "Para a tua mente", "Rabisca ou desenha livremente durante 5 minutos, sem objetivo.", "Rabiscar sem objetivo solta a tensão e deixa a mente vaguear sem pressão."],
+  ["Pés no chão", "Para o teu corpo", "Tira os sapatos e sente os pés no chão durante 1 minuto. O que sentes?", "Sentir o chão traz-te de volta ao corpo e ao momento presente."],
+  ["Autoabraço", "Para as tuas emoções", "Abraça-te durante 30 segundos, como abraçarias alguém de quem gostas. Fica com a sensação dos teus braços a envolver o teu corpo.", "O toque gentil, mesmo o teu, ajuda o corpo a sentir-se seguro e a acalmar."],
+  ["Sem alertas", "Para a tua mente", "Silencia as notificações durante 30 minutos.", "Menos interrupções dão à mente espaço para descansar e para se concentrar."],
+  ["Aroma", "Para o teu corpo", "Cheira com atenção algo de que gostes: café, uma laranja, um creme.", "Os cheiros de que gostamos despertam memórias boas e ajudam-nos a abrandar."],
+  ["Ri-te", "Para as tuas emoções", "Vê ou lembra-te de algo que te faça rir a sério.", "O riso alivia a tensão e aproxima-nos de quem o partilha connosco."],
+  ["Arruma", "Para a tua mente", "Arruma uma pequena coisa à tua volta: uma gaveta, a secretária, a mala.", "Pôr ordem numa coisa pequena dá uma sensação rápida de leveza e de controlo."],
+  ["Massagem", "Para o teu corpo", "Massaja as mãos, o pescoço ou as têmporas (os lados da cabeça, entre os olhos e as orelhas) durante 2 minutos.", "Massajar as zonas tensas ajuda os músculos a soltar o que foram acumulando."],
+  ["Liberta", "Para as tuas emoções", "Escreve num papel o que te está a pesar e deixa-o de lado por hoje.", "Pôr no papel o que pesa ajuda a mente a largar, nem que seja só por hoje."]
+];
+const CORES = { "Para a tua mente": ["#7fae98", "#13322a"], "Para as tuas emoções": ["#ea7070", "#fff"], "Para o teu corpo": ["#f6c4c4", "#7a2e33"] };
+const wheel = $("wheel");
+function desenharRoleta() {
+  const ctx = wheel.getContext("2d");
+  const W = wheel.width, r = W / 2, n = ROLETA.length, a = Math.PI * 2 / n;
+  ctx.clearRect(0, 0, W, W);
+  ROLETA.forEach((g, i) => {
+    const ini = -Math.PI / 2 + i * a;
+    ctx.beginPath(); ctx.moveTo(r, r); ctx.arc(r, r, r - 6, ini, ini + a); ctx.closePath();
+    ctx.fillStyle = CORES[g[1]][0]; ctx.fill();
+    ctx.strokeStyle = "#fff"; ctx.lineWidth = 4; ctx.stroke();
+    ctx.save(); ctx.translate(r, r); ctx.rotate(ini + a / 2);
+    ctx.fillStyle = CORES[g[1]][1]; ctx.font = "700 34px Fraunces, Georgia, serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.rotate(Math.PI / 2);
+    ctx.fillText("?", 0, -(r - 62));
+    ctx.restore();
+  });
+}
+desenharRoleta();
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(desenharRoleta);
+let rodar = 0, aGirar = false, sorteado = null;
+$("spin").addEventListener("click", () => {
+  if (aGirar) return;
+  aGirar = true;
+  $("spin").disabled = true;
+  $("spinResult").hidden = true;
+  $("gift").hidden = true;
+  const n = ROLETA.length, passo = 360 / n;
+  const i = Math.floor(Math.random() * n);
+  const alvo = (360 - (i * passo + passo / 2)) % 360;
+  const atual = ((rodar % 360) + 360) % 360;
+  rodar += 360 * 5 + ((alvo - atual + 360) % 360);
+  wheel.style.transform = "rotate(" + rodar + "deg)";
+  const reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  setTimeout(() => {
+    sorteado = i;
+    $("giftOpen").classList.remove("aberto");
+    $("giftOpen").disabled = false;
+    $("gift").hidden = false;
+    $("spin").textContent = tr("Girar outra vez", "Spin again");
+    $("spin").disabled = false;
+    aGirar = false;
+    $("gift").scrollIntoView({ block: "nearest" });
+  }, reduz ? 50 : 4300);
+});
+$("giftOpen").addEventListener("click", () => {
+  if (sorteado === null) return;
+  const g = (LANG === "en" ? ROLETA_EN : ROLETA)[sorteado];
+  const reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  $("giftOpen").classList.add("aberto");
+  $("giftOpen").disabled = true;
+  guardar();
+  setTimeout(mostrarGesto, reduz ? 0 : 650);
+});
+function mostrarGesto() {
+  if (sorteado === null) return;
+  const g = (LANG === "en" ? ROLETA_EN : ROLETA)[sorteado];
+  $("gift").hidden = true;
+  $("spinTag").textContent = g[1];
+  $("spinTitle").textContent = g[0];
+  $("spinText").textContent = g[2];
+  $("spinWhy").textContent = g[3];
+  $("spinResult").hidden = false;
+}
+function repor(v) {
+  feitas = v.feitas; notas = v.notas;
+  sorteado = v.gesto;
+  if (sorteado !== null) { mostrarGesto(); $("spin").textContent = tr("Girar outra vez", "Spin again"); }
+  else { $("spinResult").hidden = true; $("gift").hidden = true; }
+}
+/* Navegadores dentro de apps (WhatsApp, Facebook, Instagram…) podem apagar o que fica guardado */
+const UA = navigator.userAgent || "";
+if (/WhatsApp|FBAN|FBAV|FB_IAB|Instagram|Messenger|LinkedInApp|Line\//i.test(UA)) $("avisoApp").hidden = false;
+/* «Abrir no navegador»: tenta saltar para o navegador com um toque.
+   Android: deixa o telemóvel escolher o navegador principal da pessoa.
+   iPhone: tenta abrir o Safari (funciona nas versões recentes do iOS).
+   Se ao fim de 1,5 s a página continuar à vista, o salto não resultou e mostra o gesto a fazer. */
+$("abrirNav").addEventListener("click", () => {
+  const ios = /iPhone|iPad|iPod/i.test(UA) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  /* Dentro da página do site (iframe), abre a página do site e não a do alojamento */
+  let url = location.href.split("#")[0];
+  try { if (window.top !== window && document.referrer) url = document.referrer.split("#")[0]; } catch (e) {}
+  const semEsquema = url.replace(/^https?:\/\//, "");
+  let saiu = false;
+  const marcar = () => { if (document.hidden) saiu = true; };
+  document.addEventListener("visibilitychange", marcar);
+  window.addEventListener("pagehide", () => { saiu = true; }, { once: true });
+  try {
+    if (ios) location.href = "x-safari-https://" + semEsquema;
+    else if (/Android/i.test(UA)) location.href = "intent://" + semEsquema + "#Intent;scheme=https;end";
+  } catch (e) {}
+  setTimeout(() => {
+    document.removeEventListener("visibilitychange", marcar);
+    if (!saiu) $("abrirNavIos").hidden = false;
+  }, 1500);
+});
+if (gestoGuardado !== null) repor({ feitas, notas, gesto: gestoGuardado });
+/* Botão «Guardar o meu progresso»: o progresso já se guarda sozinho a cada casa,
+   mas o botão volta a gravar tudo e confirma à pessoa que ficou guardado. */
+$("guardarBtn").addEventListener("click", () => {
+  guardar();
+  let ok = false;
+  try { ok = localStorage.getItem(CHAVE) !== null; } catch (e) {}
+  if (!ok && !idb) {
+    $("guardarMsg").textContent = tr("Neste navegador não dá para guardar. Abre o link no Chrome ou no Safari.", "This browser can't save. Open the link in Chrome or Safari.");
+    return;
+  }
+  const h = new Date().toLocaleTimeString(LANG === "en" ? "en-GB" : "pt-PT", { hour: "2-digit", minute: "2-digit" });
+  $("guardarMsg").textContent = tr("Guardado às " + h + ". Quando voltares, está tudo como deixaste.", "Saved at " + h + ". When you come back, everything will be as you left it.");
+});
+
+/* «Conta-nos como correu»: o formulário só leva o progresso se a pessoa marcar que o quer partilhar.
+   As notas escritas nunca vão. */
+const FORM = "https://docs.google.com/forms/d/135wcHBFXhIvYRX9XfHU-vRnxuOpoMWVkg1_mLtHxOI8/viewform";
+function linkFormulario() {
+  if (!$("ctPartilhar").checked) return FORM;
+  const L = completas().length;
+  const cheia = feitas.size === 16;
+  const nomes = [...document.querySelectorAll(".reward")].filter(r => r.classList.contains("open")).map(r => r.querySelector("h3").textContent.trim());
+  let diario = false;
+  try { diario = localStorage.getItem("mp-bingo-diario") === "1"; } catch (e) {}
+  const q = new URLSearchParams({ usp: "pp_url" });
+  q.set("entry.1864073873", LANG === "en" ? "EN" : "PT");
+  q.set("entry.1714222645", String(feitas.size));
+  q.set("entry.1229520716", [...feitas].map(n => n + 1).sort((a, b) => a - b).join(", ") || "—");
+  q.set("entry.270831012", String(L) + (cheia ? " (cartão cheio)" : ""));
+  q.set("entry.2047900210", nomes.join(", ") || "—");
+  q.set("entry.1567393743", diario ? "Sim" : "Não");
+  return FORM + "?" + q.toString();
+}
+$("ctBtn").addEventListener("click", () => { $("ctBtn").href = linkFormulario(); });
+$("ctPartilhar").addEventListener("change", () => { $("ctBtn").href = linkFormulario(); });
+
+/* Se a cópia de segurança for mais recente (ou a principal se tiver perdido), repõe-a */
+idbLer().then(txt => {
+  if (!txt) { if (feitas.size || sorteado !== null) guardar(); else if (!temLocal && !idb) $("avisoGuardar").hidden = false; return; }
+  const v = interpretar(txt);
+  if (v.t > tGuardado) {
+    repor(v);
+    tGuardado = v.t;
+    try { localStorage.setItem(CHAVE, txt); } catch (e) {}
+    pintar(null);
+  }
+});
+
+const vResp = $("vRespira");
+function semVideo() { vResp.hidden = true; $("vRespiraFalta").hidden = false; }
+vResp.addEventListener("error", semVideo);
+if (vResp.error) semVideo();
+const vGround = $("vGround");
+function semGround() { vGround.hidden = true; $("vGroundFalta").hidden = false; }
+vGround.addEventListener("error", semGround);
+if (vGround.error) semGround();
+
+// Diário em PDF: o leitor de artefactos só deixa guardar ficheiros pela capacidade "downloads"
+/* Quem abre pelo link público não tem a capacidade "downloads": aí o PDF abre num separador novo,
+   onde se pode guardar ou partilhar. */
+let DL = null;
+try { if (window.claude) window.claude.use("downloads").then(d => { DL = d; }, () => {}); } catch (e) {}
+document.addEventListener("click", async (e) => {
+  const a = e.target.closest(".prize-box.diary a");
+  if (!a) return;
+  /* O PDF está no Google Drive, aberto a quem tiver o link: o link abre fora do bingo e descarrega,
+     com ou sem conta no Claude. */
+  try { localStorage.setItem("mp-bingo-diario", "1"); } catch (e2) {}
+  if (/^https:/.test(a.getAttribute("href") || "") || !DL) return;
+  e.preventDefault();
+  const span = a.querySelector("span");
+  const original = span.textContent;
+  try {
+    const downloads = DL;
+    span.textContent = tr("A preparar o PDF…", "Preparing the PDF…");
+    const resp = await fetch(a.getAttribute("href"));
+    if (!resp.ok) throw { code: "unavailable" };
+    await downloads.save({ filename: a.getAttribute("download") || a.dataset.nome, data: await resp.blob() });
+    span.textContent = original;
+    try { localStorage.setItem("mp-bingo-diario", "1"); } catch (e) {}
+  } catch (err) {
+    if (err && err.code === "declined") { span.textContent = original; return; }
+    span.textContent = err && err.code === "host_unavailable"
+      ? tr("Abre esta página num browser ou computador para guardar o PDF.", "Open this page in a browser or on a computer to save the PDF.")
+      : tr("Não foi possível descarregar agora. Tenta outra vez daqui a pouco.", "The download didn't work just now. Please try again shortly.");
+    setTimeout(() => { span.textContent = original; }, 6000);
+  }
+});
+
+/* Textos fixos em inglês: [seletor, inglês para cada elemento encontrado, por ordem] */
+const EN = [
+  [".kicker", ["Each square takes care of a part of you 🤍"]],
+  [".dates", ["Small gestures to take with you into 2027."]],
+  ["#pqTitle", ["A bingo to play with you"]],
+  [".porque > p", ["At Christmas and at this time of year, we gather around the table and the games come back out: cards, dominoes, the family bingo. MindPartner wants to join in and play with you too!", "That's why we've prepared this little game: a bingo where every square is a gesture of care, for you and for the people around you. 🎄"]],
+  [".how summary", ["How do you play?"]],
+  [".steps li > p", [
+    "<b>Pick a square</b><span>Start with the one that speaks to you most. There's no right order.</span>",
+    "<b>Live the challenge</b><span>Some are for you, others to share with someone. Small moments count too.</span>",
+    "<b>Mark the square</b><span>If you like, save a word about the moment. It stays just for you.</span>",
+    "<b>Make a line</b><span>Four squares in a row, in any direction, unlock a surprise.</span>"]],
+  [".how .note", ["This bingo was born at Christmas, but it has no deadline. Go at your own pace, whenever it feels right for you. If a challenge doesn't fit where you are right now, every square has an alternative. 💙"]],
+  [".banner .btn.alt", ["See your reward"]],
+  [".quote p", ["You can only be well if you're kind to yourself too."]],
+  ["#premios > h2", ["What you'll unlock"]],
+  [".reward .mark", ["1st line", "2nd line", "3rd line", "4th line", "Full card"]],
+  [".reward h3", ["Breathe and slow down", "Our recommendations", "Self-care wheel", "Back to the present", "My 2027, month by month"]],
+  [".reward > p", [
+    "A guided breathing exercise from the MindPartner team, with subtitles, to help you slow down and come back to yourself in a few minutes, whenever you need it.",
+    "The books, film, games and music the MindPartner team recommends for these days, plus a few answers for the trickiest comments at the Christmas table.",
+    "Whenever you need a break, spin the wheel and open the gift you land on: inside is a small gesture to take care of yourself. You can spin as many times as you like!",
+    "A grounding exercise guided by the MindPartner team, the 5-4-3-2-1: you use your five senses to come back to the here and now when your mind is racing or anxiety tightens its grip.",
+    "A printable diary for 2027, with two pages for each month. Every month you'll find a MindPartner tip, space to write what that month brought you, whether good, challenging or difficult, and a moment of pause just for you. It's simply a space to feel, reflect and notice what you need, with no right or wrong answers."]],
+  ["#vRespiraFalta span:last-child", ["The breathing video is coming here soon."]],
+  [".recs", [`
+          <div class="rec-sec">
+            <h4>To read</h4>
+            <p>Books that help you understand what you feel and take care of yourself. 📚</p>
+            <p class="rec-tema">To be kinder to yourself</p>
+            <ul class="rec-list">
+              <li><b>Self-Compassion</b><span>Kristin Neff</span></li>
+              <li><b>Daring Greatly</b><span>Brené Brown</span></li>
+              <li><b>The Gifts of Imperfection</b><span>Brené Brown</span></li>
+            </ul>
+            <p class="rec-tema">For when anxiety tightens</p>
+            <ul class="rec-list">
+              <li><b>Unwinding Anxiety</b><span>Judson Brewer</span></li>
+              <li><b>Mindfulness: Finding Peace in a Frantic World</b><span>Mark Williams and Danny Penman</span></li>
+            </ul>
+            <p class="rec-tema">For relationships and life</p>
+            <ul class="rec-list">
+              <li><b>Man's Search for Meaning</b><span>Viktor E. Frankl</span></li>
+              <li><b>Maybe You Should Talk to Someone</b><span>Lori Gottlieb</span></li>
+            </ul>
+          </div>
+          <div class="rec-sec">
+            <h4>To watch</h4>
+            <p>A film to watch as a family. 🎬</p>
+            <ul class="rec-list">
+              <li><b>Inside Out</b><span>A great way into talking about all our emotions, the happy ones and the hard ones.</span></li>
+            </ul>
+          </div>
+          <div class="rec-sec verde">
+            <h4>To play</h4>
+            <p>Games that bring everyone around the table. 🎲</p>
+            <ul class="rec-list">
+              <li><b>Dixit</b><span>Illustrated cards and lots of imagination: each player tells a story and the others guess.</span></li>
+              <li><b>Ekipas</b><span>A game to play in teams, with plenty of laughter.</span></li>
+              <li><b>Rummy</b><span>The classic numbered-tile game, to play across generations.</span></li>
+            </ul>
+          </div>
+          <div class="rec-sec">
+            <h4>To listen</h4>
+            <p>The MindPartner team's playlist for these days, to play while you cook, wrap presents or simply rest. 🎶</p>
+            <a class="playlist" href="https://open.spotify.com/playlist/1aXI1BBct6XpwIMvxkRWjo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M6.5 9.3c3.8-1.1 8-.8 11.2 1M7.2 12.4c3.1-.9 6.4-.6 9.1.9M7.8 15.3c2.5-.6 5-.4 7.1.7" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><span><b>Jamming with MindPartner</b><small>Open the playlist on Spotify</small></span><i aria-hidden="true">↗</i></a>
+          </div>
+          <div class="rec-sec">
+            <h4>For the Christmas table</h4>
+            <p>Some comments come back every year. The MindPartner psychologists share a few answers to help you handle them assertively: calmly, firmly and respectfully. 💬</p>
+            <div class="cartao-resp">
+              <ol class="pares"><li><p class="diz">“Oh, don't you think you need to lose a few pounds?”</p><p class="resp"><b>You could say:</b> “I understand that you're concerned about my health, but this topic makes me uncomfortable, so I'd appreciate it if we didn't discuss it further. I'm taking care of myself in a way that makes me feel good.”</p></li><li><p class="diz">“So, when are you going to find someone?”</p><p class="resp"><b>You could say:</b> “I'm living life at my own pace and deciding what's best for me. Everyone has their own timing, and I'm comfortable with my decisions.”</p></li><li><p class="diz">“Your cousin already has a fantastic job, a relationship… And how are you doing?”</p><p class="resp"><b>You could say:</b> “I'm really happy for my cousin, but my choices are different from theirs. And I'm happy with them!”</p></li><li><p class="diz">“When are you going to have kids? Time is ticking!”</p><p class="resp"><b>You could say:</b> “I understand the concern, but that's a choice only I can make in my life.”</p></li></ol>
+              <p class="cartao-tit">Tips for dealing with uncomfortable comments</p>
+              <ul class="dicas"><li><b>Take a deep breath:</b> don't let the pressure get to you.</li><li><b>Be firm but respectful:</b> you can keep your boundaries without being aggressive.</li><li><b>Redirect the conversation</b> towards a more positive topic.</li><li><b>Say no without guilt:</b> you don't have to justify your life to anyone.</li><li><b>Build a support network</b> beyond your family.</li></ul>
+              <p class="cartao-fim">“I'd rather not talk about that today” is a complete answer too. 🤍</p>
+            </div>
+          </div>
+        `]],
+  [".legend span", ["Mind", "Emotions", "Body"]],
+  ["#spin", ["Spin the wheel"]],
+  [".gift-hint", ["A small gesture is waiting for you. Tap the gift to open it!"]],
+  ["#vGroundFalta span:last-child", ["The grounding video is coming here soon."]],
+  [".reward[data-need='full'] .prize-box", ['<a href="https://drive.google.com/uc?export=download&amp;id=1nllbY3t58NjXJy2sNjFCKDBtARLuhk8t" target="_blank" rel="noopener"><img src="assets/diary-cover.jpg" alt="Cover of the diary My 2027, month by month" width="253" height="358"><span>Download the diary (PDF, 36 pages)</span></a>']],
+  ["#memorias > h2", ["What you've taken care of"]],
+  ["#memorias > p:not(.note):not(#memHead)", ["Every square you mark is saved here, with whatever you'd like to write about it. It's just for you."]],
+  ["#memorias .note", ["Often, what we do for ourselves and for others goes unnoticed. Rereading these moments helps you recognise the path you've taken, notice what does you good and remember it on the harder days."]],
+  ["footer > p", [
+    "Your progress and what you write are saved on this device: when you come back, you'll find everything as you left it. No one has access to what you write, because we take your privacy and confidentiality very seriously. 🫂",
+    "This time of year isn't always easy.<br>If you need to talk, MindPartner is here for you: <b style=\"user-select: all; color: var(--ink);\">team@mindpartner.pt</b>"]],
+  ["#reset", ["Start the card over"]],
+  ["#guardarBtn", ["Save my progress"]],
+  ["#ctTitle", ["Tell us how it went"]],
+  ["#ctTxt", ["We'd love to know how it went for you. The form is anonymous: we don't ask for your name or email, and the notes you wrote are never sent."]],
+  ["#ctPartilharLbl", ["I want to share my progress with MindPartner (squares, lines and rewards)"]],
+  ["#ctBtn", ["Open the form"]],
+  ["#avisoAppTxt", ["You're opening the bingo inside another app, where your progress may be lost. Open it in your phone's browser to keep it."]],
+  ["#abrirNav", ["Open in browser"]],
+  ["#abrirNavIos", ["If it didn't open, tap ⋯ or the share icon and choose \"Open in browser\" (it may say \"Open in Safari\" or \"Open in Chrome\")."]],
+  ["#guardarInfo", ["Your progress is saved on this phone, in the place where you're playing. To find it again, always come back the same way."]],
+  ["#guardarDica", ["<b>Tip:</b> open the bingo in Chrome or Safari and add it to your bookmarks or home screen. That way you'll always come back to your card."]],
+  ["#avisoGuardar", ["Your progress can't be saved in this browser. To come back and find everything as you left it, open the link in Chrome or Safari."]],
+  ["#sClose", ["Close"]],
+  [".sheet .why b", ["Why it counts:"]],
+  ["#sSwap", ["Can't do this one? See the alternative"]],
+  ["#whoLbl", ["With whom?"]],
+  [".notes em", ["(optional)", "(optional)"]],
+  ["#sUnmark", ["Unmark square"]]
+];
+const PT = EN.map(([sel]) => [...document.querySelectorAll(sel)].map(el => el.innerHTML));
+const ARIA = [["#giftOpen", "Abrir o presente e descobrir o teu pequeno gesto", "Open the gift and discover your small gesture"],
+  ["#wheel", "Roleta com 12 gestos de autocuidado escondidos", "Wheel with 12 hidden self-care gestures"],
+  [".quote", "Frase MindPartner", "MindPartner quote"]];
+const VIDEOS = [
+  { el: vResp, falta: "vRespiraFalta",
+    pt: { src: "assets/respiracao.mp4", poster: "assets/respiracao-capa.jpg", label: "Vídeo: exercício de respiração com legendas" },
+    en: { src: "assets/breathing.mp4", poster: "assets/breathing-capa.jpg", label: "Video: breathing exercise with subtitles" } },
+  { el: vGround, falta: "vGroundFalta",
+    pt: { src: "assets/grounding.mp4", poster: "assets/grounding-capa.jpg", label: "Vídeo: exercício de grounding 5-4-3-2-1 com legendas" },
+    en: { src: "assets/grounding-en.mp4", poster: "assets/grounding-en-capa.jpg", label: "Video: 5-4-3-2-1 grounding exercise with subtitles" } }
+];
+
+function aplicarLingua(l) {
+  LANG = l;
+  try { localStorage.setItem("mp-bingo-lang", l); } catch (e) {}
+  document.documentElement.lang = l === "en" ? "en" : "pt-PT";
+  $("guardarMsg").textContent = "";
+  EN.forEach(([sel, en], k) => {
+    document.querySelectorAll(sel).forEach((el, j) => {
+      const novo = l === "en" ? en[j] : PT[k][j];
+      if (novo !== undefined && el.innerHTML !== novo) el.innerHTML = novo;
+    });
+  });
+  ARIA.forEach(([sel, pt, en]) => { const el = document.querySelector(sel); if (el) el.setAttribute("aria-label", l === "en" ? en : pt); });
+  if (rodar) $("spin").textContent = tr("Girar outra vez", "Spin again");
+  VIDEOS.forEach(({ el, falta, ...porLingua }) => {
+    const v = porLingua[l];
+    if (el.getAttribute("src") !== v.src) {
+      el.pause();
+      el.hidden = false;
+      $(falta).hidden = true;
+      el.setAttribute("src", v.src);
+      el.setAttribute("poster", v.poster);
+      el.load();
+    }
+    el.setAttribute("aria-label", v.label);
+  });
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
+  if (!$("spinResult").hidden && sorteado !== null) {
+    const g = (l === "en" ? ROLETA_EN : ROLETA)[sorteado];
+    $("spinTag").textContent = g[1]; $("spinTitle").textContent = g[0]; $("spinText").textContent = g[2]; $("spinWhy").textContent = g[3];
+  }
+  if ($("sheet").open && aberta !== null) { $("sheet").close(); abrir(aberta); }
+  pintar(null);
+}
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => aplicarLingua(b.dataset.l)));
+
+pintar(null);
+if (LANG === "en") aplicarLingua("en");
+</script>
+
+</body>
+</html>
