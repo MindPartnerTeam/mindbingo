@@ -720,9 +720,10 @@ function interpretar(txt) {
       feitas: new Set((v.feitas || []).filter(valido)),
       notas: v.notas && typeof v.notas === "object" ? v.notas : {},
       gesto: Number.isInteger(v.gesto) && v.gesto >= 0 && v.gesto < 12 ? v.gesto : null,
+      saidos: [...new Set((v.saidos || []).filter(n => Number.isInteger(n) && n >= 0 && n < 12))],
       t: Number(v.t) || 0
     };
-  } catch (e) { return { feitas: new Set(), notas: {}, gesto: null, t: 0 }; }
+  } catch (e) { return { feitas: new Set(), notas: {}, gesto: null, saidos: [], t: 0 }; }
 }
 function ler() {
   let txt = null;
@@ -730,13 +731,13 @@ function ler() {
   return interpretar(txt);
 }
 function guardar() {
-  const txt = JSON.stringify({ feitas: [...feitas], notas, gesto: sorteado, t: Date.now() });
+  const txt = JSON.stringify({ feitas: [...feitas], notas, gesto: sorteado, saidos, t: Date.now() });
   try { localStorage.setItem(CHAVE, txt); } catch (e) {}
   idbGravar(txt);
 }
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 
-let { feitas, notas, gesto: gestoGuardado, t: tGuardado } = ler();
+let { feitas, notas, gesto: gestoGuardado, saidos, t: tGuardado } = ler();
 let aberta = null;
 const $ = id => document.getElementById(id);
 const board = $("board");
@@ -965,7 +966,11 @@ $("spin").addEventListener("click", () => {
   $("spinResult").hidden = true;
   $("gift").hidden = true;
   const n = ROLETA.length, passo = 360 / n;
-  const i = Math.floor(Math.random() * n);
+  /* Cada pessoa vê os 12 gestos antes de algum se repetir: sorteia-se só entre os que
+     ainda não abriu (guardados no dispositivo). Saídos os 12, recomeça, sem repetir o último. */
+  let livres = [...Array(n).keys()].filter(k => !saidos.includes(k));
+  if (!livres.length) livres = [...Array(n).keys()].filter(k => k !== sorteado);
+  const i = livres[Math.floor(Math.random() * livres.length)];
   const alvo = (360 - (i * passo + passo / 2)) % 360;
   const atual = ((rodar % 360) + 360) % 360;
   rodar += 360 * 5 + ((alvo - atual + 360) % 360);
@@ -988,6 +993,8 @@ $("giftOpen").addEventListener("click", () => {
   const reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   $("giftOpen").classList.add("aberto");
   $("giftOpen").disabled = true;
+  if (saidos.length >= ROLETA.length) saidos = [];
+  if (!saidos.includes(sorteado)) saidos.push(sorteado);
   guardar();
   setTimeout(mostrarGesto, reduz ? 0 : 650);
 });
@@ -1003,7 +1010,7 @@ function mostrarGesto() {
 }
 function repor(v) {
   feitas = v.feitas; notas = v.notas;
-  sorteado = v.gesto;
+  sorteado = v.gesto; saidos = v.saidos;
   if (sorteado !== null) { mostrarGesto(); $("spin").textContent = tr("Girar outra vez", "Spin again"); }
   else { $("spinResult").hidden = true; $("gift").hidden = true; }
 }
@@ -1033,7 +1040,7 @@ $("abrirNav").addEventListener("click", () => {
     if (!saiu) $("abrirNavIos").hidden = false;
   }, 1500);
 });
-if (gestoGuardado !== null) repor({ feitas, notas, gesto: gestoGuardado });
+if (gestoGuardado !== null) repor({ feitas, notas, gesto: gestoGuardado, saidos });
 /* Botão «Guardar o meu progresso»: o progresso já se guarda sozinho a cada casa,
    mas o botão volta a gravar tudo e confirma à pessoa que ficou guardado. */
 $("guardarBtn").addEventListener("click", () => {
