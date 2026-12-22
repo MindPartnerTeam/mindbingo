@@ -861,6 +861,16 @@ function abrir(i) {
 $("sSwap").addEventListener("click", () => { $("sAlt").hidden = false; $("sSwap").hidden = true; });
 $("sClose").addEventListener("click", () => $("sheet").close());
 $("sheet").addEventListener("click", e => { if (e.target === $("sheet")) $("sheet").close(); });
+/* As notas guardam-se enquanto se escrevem: fechar a casa no ✕ já não as perde. */
+function guardarNota() {
+  const i = aberta;
+  if (i === null || i === undefined || !CASAS[i]) return;
+  const q = CASAS[i][0] === "s" ? $("noteWho").value.trim() : "", p = $("noteWord").value.trim();
+  if (q || p) notas[i] = { q, p }; else delete notas[i];
+  guardar();
+}
+$("noteWho").addEventListener("input", guardarNota);
+$("noteWord").addEventListener("input", guardarNota);
 function fechar(i, antes) {
   guardar();
   $("sheet").close();
@@ -978,6 +988,7 @@ $("spin").addEventListener("click", () => {
   const reduz = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   setTimeout(() => {
     sorteado = i;
+    guardar(); // o gesto que saiu fica guardado logo, mesmo antes de abrir o presente
     $("giftOpen").classList.remove("aberto");
     $("giftOpen").disabled = false;
     $("gift").hidden = false;
@@ -1011,6 +1022,8 @@ function mostrarGesto() {
 function repor(v) {
   feitas = v.feitas; notas = v.notas;
   sorteado = v.gesto; saidos = v.saidos;
+  /* Ao voltar, o gesto sorteado aparece já aberto: conta como visto. */
+  if (sorteado !== null && !saidos.includes(sorteado)) saidos.push(sorteado);
   if (sorteado !== null) { mostrarGesto(); $("spin").textContent = tr("Girar outra vez", "Spin again"); }
   else { $("spinResult").hidden = true; $("gift").hidden = true; }
 }
