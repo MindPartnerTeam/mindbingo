@@ -433,7 +433,7 @@ dialog::backdrop { background: rgba(74, 29, 39, .55); }
     <p class="guardar-info" id="guardarInfo">O teu progresso fica guardado neste telemóvel, no sítio onde estás a jogar. Para o encontrares, volta sempre pelo mesmo caminho.</p>
     <p class="guardar-info" id="guardarDica"><b>Dica:</b> abre o bingo no Chrome ou no Safari e adiciona-o aos favoritos ou ao ecrã principal. Assim voltas sempre ao teu cartão.</p>
     <div class="banner" id="bingoBanner" role="status" hidden>
-      <p><b id="bannerTitle">Bingo!</b><span id="bannerText">Abriste o vídeo de respiração.</span></p>
+      <p><b id="bannerTitle">Linha!</b><span id="bannerText">Abriste o vídeo de respiração.</span></p>
       <a class="btn alt" id="verRecompensa" href="#premios">Ver recompensa</a>
     </div>
   </div>
@@ -774,7 +774,7 @@ function pintar(nova) {
   $("bingoBanner").hidden = L === 0;
   /* «Ver recompensa» leva à recompensa da linha acabada de fazer */
   $("verRecompensa").setAttribute("href", cheia ? "#premio-cheia" : "#premio-" + Math.min(Math.max(L, 1), 4));
-  $("bannerTitle").textContent = cheia ? tr("Cartão completo!", "Full card!") : "Bingo!";
+  $("bannerTitle").textContent = cheia ? "Bingo!" : tr("Linha!", "Line!");
   $("bannerText").textContent = cheia ? tr("Fizeste as 16 casas e abriste o teu diário para 2027. Obrigado por cuidares de ti por inteiro.", "You've done all 16 squares and unlocked your diary for 2027. Thank you for taking care of all of you.")
     : L === 1 ? tr("Abriste o exercício de respiração.", "You've unlocked the breathing exercise.")
     : L === 2 ? tr("Abriste as nossas recomendações.", "You've unlocked our recommendations.")
@@ -1205,7 +1205,7 @@ const EN = [
   ["#spin", ["Spin the wheel"]],
   [".gift-hint", ["A small gesture is waiting for you. Tap the gift to open it!"]],
   ["#vGroundFalta span:last-child", ["The grounding video is coming here soon."]],
-  [".reward[data-need='full'] .prize-box", ['<a href="https://drive.google.com/uc?export=download&amp;id=1WdQ88QgNuxCyUdY7NBCT9Ka0WnUzjxNJ" target="_blank" rel="noopener"><img src="assets/diary-cover.jpg" alt="Cover of the diary My 2027, month by month" width="253" height="358"><span>Download the diary (PDF, 36 pages)</span></a>']],
+  [".reward[data-need='full'] .prize-box", ['<a href="https://drive.google.com/uc?export=download&amp;id=1ZABTjXG2JXLvXyjTS9DwPb15Sn5tsjCl" target="_blank" rel="noopener"><img src="assets/diary-cover.jpg" alt="Cover of the diary My 2027, month by month" width="253" height="358"><span>Download the diary (PDF, 36 pages)</span></a>']],
   ["#memorias > h2", ["What you've taken care of"]],
   ["#memorias > p:not(.note):not(#memHead)", ["Every square you mark is saved here, with whatever you'd like to write about it. It's just for you."]],
   ["#memorias .note", ["Often, what we do for ourselves and for others goes unnoticed. Rereading these moments helps you recognise the path you've taken, notice what does you good and remember it on the harder days."]],
