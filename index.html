@@ -57,6 +57,7 @@ body {
 section, .card-panel { position: relative; }
 .sec-deco { display: block; height: auto; pointer-events: none; }
 #premios .sec-deco { width: 120px; margin-bottom: -4px; }
+.reward { scroll-margin-top: 16px; }
 #memorias .deco { width: 120px; right: -6px; top: -26px; opacity: .55; }
 @media (min-width: 1000px) {
   body { overflow-x: clip; }
@@ -428,7 +429,7 @@ dialog::backdrop { background: rgba(74, 29, 39, .55); }
     <p class="guardar-info" id="guardarDica"><b>Dica:</b> abre o bingo no Chrome ou no Safari e adiciona-o aos favoritos ou ao ecrã principal. Assim voltas sempre ao teu cartão.</p>
     <div class="banner" id="bingoBanner" role="status" hidden>
       <p><b id="bannerTitle">Bingo!</b><span id="bannerText">Abriste o vídeo de respiração.</span></p>
-      <a class="btn alt" href="#premios">Ver recompensa</a>
+      <a class="btn alt" id="verRecompensa" href="#premios">Ver recompensa</a>
     </div>
   </div>
 
@@ -442,7 +443,7 @@ dialog::backdrop { background: rgba(74, 29, 39, .55); }
     <img class="sec-deco" src="assets/onda.png" alt="">
     <h2>O que vais desbloquear</h2>
     <ol class="ladder">
-      <li class="reward" data-need="1">
+      <li class="reward" id="premio-1" data-need="1">
         <div class="reward-top"><span class="mark">1.ª linha</span><span class="state">Fechado</span></div>
         <h3>Respira e abranda</h3>
         <p>Um exercício de respiração guiado pela equipa MindPartner, com legendas, para abrandares e voltares a ti em poucos minutos, sempre que precisares.</p>
@@ -451,7 +452,7 @@ dialog::backdrop { background: rgba(74, 29, 39, .55); }
           <div class="prize-box video" id="vRespiraFalta" hidden><span class="play" aria-hidden="true"></span><span>O vídeo de respiração entra aqui em breve.</span></div>
         </div>
       </li>
-      <li class="reward" data-need="2">
+      <li class="reward" id="premio-2" data-need="2">
         <div class="reward-top"><span class="mark">2.ª linha</span><span class="state">Fechado</span></div>
         <h3>As nossas recomendações</h3>
         <p>Os livros, o filme, os jogos e a música que a equipa MindPartner recomenda para estes dias, e algumas respostas para os comentários mais difíceis à mesa de Natal.</p>
@@ -509,7 +510,7 @@ dialog::backdrop { background: rgba(74, 29, 39, .55); }
           </div>
         </div>
       </li>
-      <li class="reward" data-need="3">
+      <li class="reward" id="premio-3" data-need="3">
         <div class="reward-top"><span class="mark">3.ª linha</span><span class="state">Fechado</span></div>
         <h3>Roleta do autocuidado</h3>
         <p>Sempre que precisares de uma pausa, gira a roleta e abre o presente que te calhar: lá dentro está um pequeno gesto para cuidares de ti. Podes girar as vezes que quiseres!</p>
@@ -535,7 +536,7 @@ dialog::backdrop { background: rgba(74, 29, 39, .55); }
           </div>
         </div>
       </li>
-      <li class="reward" data-need="4">
+      <li class="reward" id="premio-4" data-need="4">
         <div class="reward-top"><span class="mark">4.ª linha</span><span class="state">Fechado</span></div>
         <h3>Volta ao presente</h3>
         <p>Um exercício de grounding guiado pela equipa MindPartner, o 5-4-3-2-1: usas os cinco sentidos para voltares ao aqui e agora quando a cabeça acelera ou a ansiedade aperta.</p>
@@ -544,7 +545,7 @@ dialog::backdrop { background: rgba(74, 29, 39, .55); }
           <div class="prize-box video" id="vGroundFalta" hidden><span class="play" aria-hidden="true"></span><span>O vídeo de grounding entra aqui em breve.</span></div>
         </div>
       </li>
-      <li class="reward" data-need="full">
+      <li class="reward" id="premio-cheia" data-need="full">
         <div class="reward-top"><span class="mark">Casa cheia</span><span class="state">Fechado</span></div>
         <h3>O meu 2027, mês a mês</h3>
         <p>Um diário para 2027, para imprimires, com duas páginas por mês. Em cada mês encontras uma dica da MindPartner, espaços para escreveres o que esse mês te trouxe, de bom, de desafiante ou de difícil, e um momento de pausa só para ti. É somente um espaço para sentires, refletires e perceberes o que precisas, sem respostas certas nem erradas.</p>
@@ -766,6 +767,8 @@ function pintar(nova) {
 
   const cheia = n === 16;
   $("bingoBanner").hidden = L === 0;
+  /* «Ver recompensa» leva à recompensa da linha acabada de fazer */
+  $("verRecompensa").setAttribute("href", cheia ? "#premio-cheia" : "#premio-" + Math.min(Math.max(L, 1), 4));
   $("bannerTitle").textContent = cheia ? tr("Cartão completo!", "Full card!") : "Bingo!";
   $("bannerText").textContent = cheia ? tr("Fizeste as 16 casas e abriste o teu diário para 2027. Obrigado por cuidares de ti por inteiro.", "You've done all 16 squares and unlocked your diary for 2027. Thank you for taking care of all of you.")
     : L === 1 ? tr("Abriste o exercício de respiração.", "You've unlocked the breathing exercise.")
